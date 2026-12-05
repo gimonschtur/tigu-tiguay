@@ -167,7 +167,7 @@ export default function SessionCreate() {
   function updateCategoryCommonDefault(roundId, catId, value, mode) {
     setRounds(rounds.map((r) => {
       if (r.id !== roundId) return r;
-      return { ...r, categories: r.categories.map((c) => (c.id === catId ? { ...c, commonDefault: value, commonDefaultMode: mode } : c)) };
+      return { ...r, categories: r.categories.map((c) => (c.id === catId ? { ...c, commonDefault: value, commonDefaultMode: mode, commonCustomized: true } : c)) };
     }));
   }
 
@@ -199,7 +199,7 @@ export default function SessionCreate() {
         ...r,
         categories: r.categories.map((c) => (c.id !== catId ? c : {
           ...c,
-          questions: c.questions.map((q) => (q.id === questionId ? { ...q, defaultPointValue: value, pointMode: mode } : q)),
+          questions: c.questions.map((q) => (q.id === questionId ? { ...q, defaultPointValue: value, pointMode: mode, customized: true } : q)),
         })),
       };
     }));
@@ -214,7 +214,8 @@ export default function SessionCreate() {
           ...c,
           questions: c.questions.map((q) => {
             const v = Number(c.commonDefault) || 1;
-            return { ...q, defaultPointValue: v, pointMode: pointModeFor(v) };
+            // Questions now follow the category value again, not a per-question override.
+            return { ...q, defaultPointValue: v, pointMode: pointModeFor(v), customized: false };
           }),
         })),
       };
@@ -244,12 +245,34 @@ export default function SessionCreate() {
     } else {
       setDefaultPoints(b);
       setDefaultPointsMode('button');
+      cascadeDefaultPoints(b);
     }
   }
 
   function handleDefaultPointsCustom(value) {
     setDefaultPoints(value);
     setDefaultPointsMode('input');
+    cascadeDefaultPoints(value);
+  }
+
+  // Step 1's default flows into Step 2: every category whose common default
+  // the user hasn't edited, and every question in it the user hasn't edited,
+  // takes the new value. Step 2 overrides (commonCustomized / customized)
+  // survive. Blank or out-of-range values (mid-typing, deselected button)
+  // don't cascade, so Step 2 keeps the last valid default.
+  function cascadeDefaultPoints(value) {
+    const n = Number(value);
+    if (!isValidPoint(n)) return;
+    const mode = pointModeFor(n);
+    setRounds((prev) => prev.map((r) => ({
+      ...r,
+      categories: r.categories.map((c) => (c.commonCustomized ? c : {
+        ...c,
+        commonDefault: n,
+        commonDefaultMode: mode,
+        questions: c.questions.map((q) => (q.customized ? q : { ...q, defaultPointValue: n, pointMode: mode })),
+      })),
+    })));
   }
 
   function handleBack() {
@@ -270,7 +293,8 @@ export default function SessionCreate() {
       categories: r.categories.map((c) => ({
         id: c.id,
         name: c.name || 'Category',
-        questions: c.questions.map((q) => ({ ...q, defaultPointValue: Number(q.defaultPointValue) || 1 })),
+        // Drop the setup-only `customized` flag before persisting.
+        questions: c.questions.map(({ customized: _customized, ...q }) => ({ ...q, defaultPointValue: Number(q.defaultPointValue) || 1 })),
       })),
     }));
 
