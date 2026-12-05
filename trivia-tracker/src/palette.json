@@ -1,0 +1,11 @@
+{
+  "dark": "#3B2417",
+  "background": "#F1E4D0",
+  "surface": "#FBF6EC",
+  "primary": "#1F7A72",
+  "highlight": "#C98A2B",
+  "alert": "#D9714E",
+  "muted": "#8A6A4A",
+  "highlightLight": "#FBEED2",
+  "border": "#E0CCA6"
+}

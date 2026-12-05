@@ -77,7 +77,7 @@ export default function Join() {
         </div>
 
         <div className="bg-card border border-espresso/10 rounded-xl p-6 flex flex-col items-center gap-3.5">
-          <div className="w-36 h-36 rounded-lg bg-[repeating-linear-gradient(45deg,#8A6A4A_0_6px,#F1E4D0_6px_12px)]" />
+          <div className="w-36 h-36 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.muted)_0_6px,theme(colors.cream)_6px_12px)]" />
           <button className="border border-espresso/30 rounded-lg px-5 py-3 text-sm font-semibold">Scan QR code</button>
         </div>
       </div>

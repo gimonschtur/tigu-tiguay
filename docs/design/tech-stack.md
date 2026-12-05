@@ -29,7 +29,7 @@ flowchart TB
 |---|---|---|
 | `vite` | ^8.2 | Dev server (`npm run dev`) and production bundle (`npm run build` → `dist/`) |
 | `@vitejs/plugin-react` | ^6.1 | JSX transform and fast refresh |
-| `tailwindcss` | ^3.4 | Utility classes; Barako Coastal colors in `tailwind.config.js` |
+| `tailwindcss` | ^3.4 | Utility classes; brand colours from `src/palette.json` |
 | `postcss`, `autoprefixer` | ^8.5, ^10.5 | Run Tailwind and add vendor prefixes |
 | `oxlint` | ^1.79 | Linting (`npm run lint`), config in `.oxlintrc.json` |
 | `playwright` | ^1.63 | Headless browser checks during development |
@@ -46,15 +46,24 @@ flowchart TB
 
 ## Design tokens
 
-Defined once in `tailwind.config.js` and used as class names such as
-`bg-espresso` and `text-teal`.
+The colours come from `brand/palette.json` in the
+[tigutiguay_toolkit](https://github.com/gimonschtur/tigutiguay_toolkit) repo,
+which sets the palette for every Tigu-Tiguay tool. Before each `dev` and
+`build`, `scripts/sync-palette.mjs` copies it from the toolkit site into
+`src/palette.json`. If the site can't be reached, the build keeps the saved
+copy. `tailwind.config.js` maps each palette role to a token, used as class
+names such as `bg-espresso` and `text-teal`. `vite.config.js` uses the same
+file for the manifest colours.
 
-| Token | Hex | Meaning |
-|---|---|---|
-| `espresso` | `#3B2417` | Chrome: top bar, persistent pane |
-| `cream` | `#F1E4D0` | Page background |
-| `card` | `#FBF6EC` | Card surfaces |
-| `teal` | `#1F7A72` | Add points, primary actions, "staged/on" state |
-| `gold` | `#C98A2B` | Leader highlight, editing-scored-question badge, Custom entry |
-| `coral` | `#D9714E` | Deductions, destructive actions, errors |
-| `muted` | `#8A6A4A` | Secondary text |
+| Token | Palette role | Default hex | Meaning |
+|---|---|---|---|
+| `espresso` | `dark` | `#3B2417` | Chrome: top bar, persistent pane |
+| `cream` | `background` | `#F1E4D0` | Page background |
+| `card` | `surface` | `#FBF6EC` | Card surfaces |
+| `teal` | `primary` | `#1F7A72` | Add points, primary actions, "staged/on" state |
+| `gold` | `highlight` | `#C98A2B` | Leader highlight, editing-scored-question badge, Custom entry |
+| `coral` | `alert` | `#D9714E` | Deductions, destructive actions, errors |
+| `muted` | `muted` | `#8A6A4A` | Secondary text |
+
+A palette change reaches the app at its next Netlify build. The app icons in
+`public/` are images and keep their colours.

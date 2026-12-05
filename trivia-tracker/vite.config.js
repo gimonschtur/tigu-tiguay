@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readFileSync } from 'node:fs';
+
+const palette = JSON.parse(readFileSync(new URL('./src/palette.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
   plugins: [
@@ -11,8 +14,8 @@ export default defineConfig({
         name: 'Tigu-Tiguay Trivia Tracker',
         short_name: 'Tigu-Tiguay',
         description: 'Trivia night score tracker for Borongan trivia events',
-        theme_color: '#3B2417',
-        background_color: '#F1E4D0',
+        theme_color: palette.dark,
+        background_color: palette.background,
         display: 'standalone',
         start_url: '/',
         icons: [

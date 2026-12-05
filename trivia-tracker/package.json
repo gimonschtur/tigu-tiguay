@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-palette.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-palette.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

@@ -34,7 +34,7 @@ export default function Home() {
 
       <div className="p-4 flex flex-col gap-3.5">
         <div className="bg-card border border-espresso/10 rounded-xl p-3.5 flex items-center gap-3.5">
-          <div className="w-16 h-16 rounded-lg bg-[repeating-linear-gradient(45deg,#3B2417_0_4px,#FBF6EC_4px_8px)] shrink-0" />
+          <div className="w-16 h-16 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.espresso)_0_4px,theme(colors.card)_4px_8px)] shrink-0" />
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted mb-0.5">JOIN CODE</p>
             <p className="font-body text-2xl font-extrabold tracking-widest text-espresso">{session.joinCode}</p>

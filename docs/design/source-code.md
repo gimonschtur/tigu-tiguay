@@ -7,12 +7,15 @@ tigu-tiguay/
 ├── trivia-tracker/          ← the app (Vite project)
 │   ├── index.html           ← HTML shell, mounts #root
 │   ├── vite.config.js       ← React + PWA plugins, web manifest
-│   ├── tailwind.config.js   ← Barako Coastal color and font tokens
+│   ├── tailwind.config.js   ← color tokens (from src/palette.json) and fonts
 │   ├── public/              ← icons, favicon, _redirects (SPA fallback)
+│   ├── scripts/
+│   │   └── sync-palette.mjs ← copies brand colours from the toolkit site
 │   ├── src/
 │   │   ├── main.jsx         ← React entry point
 │   │   ├── App.jsx          ← route table
 │   │   ├── index.css        ← Tailwind layers, fonts, base styles
+│   │   ├── palette.json     ← brand colours (synced before each build)
 │   │   ├── lib/
 │   │   │   ├── repository.js← data layer (all storage access)
 │   │   │   └── id.js        ← IDs, join codes, question prefixes

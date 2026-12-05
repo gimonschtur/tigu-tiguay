@@ -6,6 +6,6 @@
 
 body {
   font-family: 'Manrope', sans-serif;
-  background: #F1E4D0;
+  background: theme('colors.cream');
   font-variant-numeric: tabular-nums;
 }

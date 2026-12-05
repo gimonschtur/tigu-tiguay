@@ -44,7 +44,9 @@ yet; it is checked by hand or with a Playwright script at phone size
 ```mermaid
 flowchart LR
     src["src/*.jsx, *.css"] --> vite["vite build"]
-    tw["tailwind.config.js"] --> vite
+    toolkit["toolkit site<br/>brand/palette.json"] -->|prebuild sync| pal["src/palette.json"]
+    pal --> tw["tailwind.config.js"] --> vite
+    pal --> vcfg
     vcfg["vite.config.js"] --> vite
     vite --> js["dist/assets/index-hash.js"]
     vite --> css["dist/assets/index-hash.css"]
