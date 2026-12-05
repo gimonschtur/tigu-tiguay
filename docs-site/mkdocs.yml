@@ -87,4 +87,4 @@ nav:
       - Glossary, thresholds, defaults: trivia-tracker-glossary.md
   - UI design:
       - Design brief: ui_design/trivia-tracker-design-brief.md
-      - Design system (Barako Coastal): ui_design/trivia-tracker-design-system.md
+      - Design system: ui_design/trivia-tracker-design-system.md

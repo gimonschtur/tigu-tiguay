@@ -23,16 +23,16 @@
       er: { useMaxWidth: false },
       themeVariables: dark ? {
         fontSize: '13px',
-        darkMode: true, background: '#1E1E24', primaryColor: '#3B2A20',
-        primaryTextColor: '#F1E4D0', primaryBorderColor: '#C98A2B',
-        lineColor: '#C2A98A', secondaryColor: '#24413E', tertiaryColor: '#2A2A30',
-        noteBkgColor: '#3B2A20', noteTextColor: '#F1E4D0',
+        darkMode: true, background: '#1E1E24', primaryColor: '#1D395A',
+        primaryTextColor: '#F5EBD7', primaryBorderColor: '#F2B544',
+        lineColor: '#A9B6C6', secondaryColor: '#253E35', tertiaryColor: '#2A2A30',
+        noteBkgColor: '#1D395A', noteTextColor: '#F5EBD7',
       } : {
         fontSize: '13px',
-        background: '#FBF6EC', primaryColor: '#F1E4D0', primaryTextColor: '#3B2417',
-        primaryBorderColor: '#8A6A4A', lineColor: '#3B2417', secondaryColor: '#DCEFEC',
-        tertiaryColor: '#FBF6EC', noteBkgColor: '#FFF3D6', noteTextColor: '#3B2417',
-        actorBkg: '#F1E4D0', actorBorder: '#3B2417',
+        background: '#FBF6EC', primaryColor: '#F5EBD7', primaryTextColor: '#264C78',
+        primaryBorderColor: '#5A6B80', lineColor: '#264C78', secondaryColor: '#DDE6E1',
+        tertiaryColor: '#FBF6EC', noteBkgColor: '#FCEDD0', noteTextColor: '#264C78',
+        actorBkg: '#F5EBD7', actorBorder: '#264C78',
       },
     };
   }

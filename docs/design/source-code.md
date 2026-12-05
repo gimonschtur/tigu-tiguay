@@ -77,7 +77,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph pane["PersistentPane (bottom of in-session screens)"]
-        totals["Team total chips<br/>creation order, leader in gold"]
+        totals["Team total chips<br/>creation order, leader in mustard"]
         tabs["Tabs: Home · Navigate · Deduct · Audit"]
     end
     tabs -->|"Navigate"| sheet["NavigateSheet<br/>bottom sheet: rounds → categories → questions<br/>dots show scored vs unanswered"]

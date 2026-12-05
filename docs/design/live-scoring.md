@@ -10,7 +10,7 @@ flowchart TB
     top["TopBar: Home · Round · Category"]
     banner["'Now in: Category' banner<br/>only after crossing a category"]
     pos["Category name · Question X of Y<br/>segmented progress bar"]
-    head["Question ID (e.g. CE02) · Worth N pts<br/>gold 'EDITING SCORED QUESTION' if already scored"]
+    head["Question ID (e.g. CE02) · Worth N pts<br/>mustard 'EDITING SCORED QUESTION' if already scored"]
     bulk["All-teams button<br/>Give +N to all teams / +N given · Tap to undo"]
     rows["One row per team<br/>N ≤ 5: buttons 1..N<br/>N > 5: Full marks · N + Custom"]
     foot["Back (hidden on first question) · Save and next question"]
@@ -100,13 +100,13 @@ Validation accepts 0 or a whole number from 1 to the question's default.
 
 Shown only when the question is already `scored` **and** at least one team
 with a recorded value would change (UX-M16). A team getting its first value
-on a scored question does not trigger it. The gold "editing" label is
+on a scored question does not trigger it. The mustard "editing" label is
 separate: it shows whenever the question is scored, change or not.
 
 ## Category banner and position
 
 - **Position:** "Question X of Y" and a bar with one segment per question
-  (current = espresso, scored = teal, others faded) (FR-M45).
+  (current = deep blue, scored = forest green, others faded) (FR-M45).
 - **Banner:** shown when `location.state.fromCategoryId` differs from this
   question's category, with a 60 ms vibration (FR-M46, UX-M33). Save and
   next and Back set that state; the Navigate sheet does not.

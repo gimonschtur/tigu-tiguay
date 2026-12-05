@@ -1,7 +1,7 @@
 # Trivia Score Tracker — Claude Design Brief
 
 Use this as the starting prompt/brief when prototyping in Claude Design.
-Upload alongside `trivia-tracker-design-system.md` (Barako Coastal palette
+Upload alongside `trivia-tracker-design-system.md` (brand palette
 and typography) so the tool applies consistent styling from the first
 screen.
 
@@ -16,10 +16,10 @@ device; other devices (players, staff, projector) view scores read-only.
 Sessions run ~2 hours with 3–6 teams competing across multiple rounds and
 categories.
 
-**Visual identity:** Barako Coastal — see `trivia-tracker-design-system.md`
-for the full palette, typography, and semantic color rules (teal = add
-points, coral = deduct points, gold = leaderboard highlight, espresso
-brown = structural chrome).
+**Visual identity:** Tigu-Tiguay brand palette — see
+`trivia-tracker-design-system.md` for the full palette, typography, and
+semantic color rules (forest green = add points, tomato red = deduct points,
+mustard = leaderboard highlight, deep blue = structural chrome).
 
 **Platform:** The app must work on both mobile and desktop/web viewports
 without loss of function. Prototype the live scoring and leaderboard
@@ -77,7 +77,7 @@ Reachable from the home screen and from the persistent pane.
 ### 6. Leaderboard screen
 - Ranked list of teams by total score
 - Breakdown views: total for the game, total per round, total per category
-- Gold highlight treatment for the #1 team
+- Mustard highlight treatment for the #1 team
 
 ### 7. Session join screen (view-only devices)
 - Enter or scan a session code to connect as a read-only viewer

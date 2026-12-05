@@ -23,7 +23,7 @@ export default function DisplayMode() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-espresso text-cream flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen bg-dark text-cream flex flex-col items-center justify-center gap-4">
         <p className="text-xl">No active session on this device</p>
         <button onClick={() => navigate('/')} className="text-cream/70 text-sm underline">Back</button>
       </div>
@@ -39,9 +39,9 @@ export default function DisplayMode() {
       : null;
 
   return (
-    <div className="min-h-screen bg-espresso text-cream flex flex-col p-10">
+    <div className="min-h-screen bg-dark text-cream flex flex-col p-10">
       <h1 className="font-display text-4xl text-center mb-2">Tigu-Tiguay</h1>
-      <p className="text-center text-sm font-semibold tracking-wide text-gold mb-10">
+      <p className="text-center text-sm font-semibold tracking-wide text-highlight mb-10">
         {view === 'game' ? 'LEADERBOARD \u00b7 WHOLE GAME' : view === 'round' ? 'LEADERBOARD \u00b7 PER ROUND' : 'LEADERBOARD \u00b7 PER CATEGORY'}
       </p>
 
@@ -50,7 +50,7 @@ export default function DisplayMode() {
           {teams.map((t, i) => (
             <div
               key={t.id}
-              className={`flex items-center justify-between rounded-2xl px-8 py-6 ${i === 0 ? 'bg-gold text-espresso' : 'bg-white/10'}`}
+              className={`flex items-center justify-between rounded-2xl px-8 py-6 ${i === 0 ? 'bg-highlight text-dark' : 'bg-white/10'}`}
             >
               <span className="text-3xl font-semibold">{i + 1}. {t.name}</span>
               <span className="text-5xl font-extrabold">{t.total}</span>
@@ -67,11 +67,11 @@ export default function DisplayMode() {
               .sort((a, b) => b.total - a.total);
             return (
               <div key={g.id} className="flex flex-col gap-3">
-                <p className="text-xl font-semibold tracking-wide text-gold">{g.label}</p>
+                <p className="text-xl font-semibold tracking-wide text-highlight">{g.label}</p>
                 {groupTeams.map((t, i) => (
                   <div
                     key={t.id}
-                    className={`flex items-center justify-between rounded-xl px-6 py-4 ${i === 0 ? 'bg-gold text-espresso' : 'bg-white/10'}`}
+                    className={`flex items-center justify-between rounded-xl px-6 py-4 ${i === 0 ? 'bg-highlight text-dark' : 'bg-white/10'}`}
                   >
                     <span className="text-xl font-semibold">{i + 1}. {t.name}</span>
                     <span className="text-4xl font-extrabold">{t.total}</span>

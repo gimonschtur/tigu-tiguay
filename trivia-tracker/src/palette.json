@@ -1,11 +1,11 @@
 {
-  "dark": "#3B2417",
-  "background": "#F1E4D0",
+  "dark": "#264C78",
+  "background": "#F5EBD7",
   "surface": "#FBF6EC",
-  "primary": "#1F7A72",
-  "highlight": "#C98A2B",
-  "alert": "#D9714E",
-  "muted": "#8A6A4A",
-  "highlightLight": "#FBEED2",
-  "border": "#E0CCA6"
+  "primary": "#253E35",
+  "highlight": "#F2B544",
+  "alert": "#E94F37",
+  "muted": "#5A6B80",
+  "highlightLight": "#FCEDD0",
+  "border": "#D9DEE5"
 }

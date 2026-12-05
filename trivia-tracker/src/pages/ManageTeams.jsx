@@ -19,7 +19,7 @@ export default function ManageTeams() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
       <TopBar label="Manage teams" />
 
       <div className="flex-1 p-4 flex flex-col gap-2.5 max-w-sm mx-auto w-full">
@@ -29,13 +29,13 @@ export default function ManageTeams() {
             key={t.id}
             value={names[t.id]}
             onChange={(e) => setNames({ ...names, [t.id]: e.target.value })}
-            className="border border-espresso/25 rounded-lg px-3 py-2.5 bg-card"
+            className="border border-dark/25 rounded-lg px-3 py-2.5 bg-card"
           />
         ))}
       </div>
 
       <div className="p-4">
-        <button onClick={handleSave} className="w-full bg-teal text-cream font-semibold py-3.5 rounded-xl">
+        <button onClick={handleSave} className="w-full bg-primary text-cream font-semibold py-3.5 rounded-xl">
           Save changes
         </button>
       </div>

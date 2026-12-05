@@ -58,7 +58,7 @@ function Toggle({ checked, onChange }) {
   return (
     <button
       onClick={() => onChange(!checked)}
-      className={`w-[46px] h-[27px] rounded-full flex items-center p-[3px] shrink-0 ${checked ? 'bg-teal justify-end' : 'bg-espresso/20 justify-start'}`}
+      className={`w-[46px] h-[27px] rounded-full flex items-center p-[3px] shrink-0 ${checked ? 'bg-primary justify-end' : 'bg-dark/20 justify-start'}`}
       aria-pressed={checked}
     >
       <span className="w-[21px] h-[21px] rounded-full bg-card" />
@@ -81,7 +81,7 @@ function PointField({ value, mode, onSelectButton, onCustomChange }) {
             key={b}
             type="button"
             onClick={() => onSelectButton(b)}
-            className={`w-7 h-7 rounded-md text-xs font-bold shrink-0 ${active ? 'bg-teal text-cream' : 'border border-teal text-teal'}`}
+            className={`w-7 h-7 rounded-md text-xs font-bold shrink-0 ${active ? 'bg-primary text-cream' : 'border border-primary text-primary'}`}
           >
             {b}
           </button>
@@ -96,7 +96,7 @@ function PointField({ value, mode, onSelectButton, onCustomChange }) {
         value={isButtonMode ? '' : value}
         onChange={(e) => onCustomChange(e.target.value)}
         className={`w-14 h-7 border rounded-md px-1 text-xs text-center bg-white shrink-0 ${
-          isButtonMode ? 'border-espresso/15 text-muted/50 cursor-not-allowed' : 'border-gold'
+          isButtonMode ? 'border-dark/15 text-muted/50 cursor-not-allowed' : 'border-highlight'
         }`}
       />
     </div>
@@ -329,8 +329,8 @@ export default function SessionCreate() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col pb-24">
-      <div className="bg-espresso text-cream px-4 py-3.5 flex items-center gap-3">
+    <div className="min-h-screen bg-cream text-dark flex flex-col pb-24">
+      <div className="bg-dark text-cream px-4 py-3.5 flex items-center gap-3">
         <button onClick={handleBack} className="text-sm font-semibold">Back</button>
         <span className="flex-1 text-center font-display text-lg">New session</span>
         <span className="w-10" />
@@ -338,7 +338,7 @@ export default function SessionCreate() {
 
       <div className="flex gap-1.5 px-4 pt-3.5">
         {STEPS.map((_, i) => (
-          <div key={i} className={`flex-1 h-1 rounded-sm ${i <= step ? 'bg-teal' : 'bg-espresso/15'}`} />
+          <div key={i} className={`flex-1 h-1 rounded-sm ${i <= step ? 'bg-primary' : 'bg-dark/15'}`} />
         ))}
       </div>
       <p className="px-4 pt-2 text-xs font-semibold tracking-wide text-muted">
@@ -348,7 +348,7 @@ export default function SessionCreate() {
       <div className="flex-1 px-4 pt-3 flex flex-col gap-3 max-w-lg mx-auto w-full">
 
         {step === 0 && (
-          <div className="bg-card border border-espresso/10 rounded-xl p-3.5 flex flex-col gap-3">
+          <div className="bg-card border border-dark/10 rounded-xl p-3.5 flex flex-col gap-3">
             <p className="text-xs font-semibold tracking-wide text-muted">DEFAULT POINTS PER QUESTION</p>
             <div className="flex items-center gap-2.5">
               <PointField
@@ -365,14 +365,14 @@ export default function SessionCreate() {
         {step === 1 && (
           <>
             {rounds.map((round) => (
-              <div key={round.id} className="bg-card border border-espresso/10 rounded-xl p-3.5 flex flex-col gap-2.5">
+              <div key={round.id} className="bg-card border border-dark/10 rounded-xl p-3.5 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <input
                     value={round.name} onChange={(e) => updateRoundName(round.id, e.target.value)}
                     className="font-display text-lg bg-transparent flex-1 min-w-0"
                   />
                   <span className="text-xs font-semibold text-muted shrink-0">{round.categories.length} categories</span>
-                  <button onClick={() => removeRound(round.id)} aria-label="Remove round" className="text-coral shrink-0"><Trash2 size={16} /></button>
+                  <button onClick={() => removeRound(round.id)} aria-label="Remove round" className="text-alert-ink shrink-0"><Trash2 size={16} /></button>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -391,22 +391,22 @@ export default function SessionCreate() {
                         </button>
 
                         {isOpen && (
-                          <div className="px-3 pb-3 flex flex-col gap-2.5 border-t border-espresso/10 pt-2.5">
+                          <div className="px-3 pb-3 flex flex-col gap-2.5 border-t border-dark/10 pt-2.5">
                             <div className="flex items-center gap-2">
                               <span className="text-xs font-mono text-muted w-6 shrink-0">{cat.prefix}</span>
                               <input
                                 value={cat.name}
                                 onChange={(e) => updateCategoryName(round.id, cat.id, e.target.value)}
                                 placeholder="Category name"
-                                className="flex-1 border border-espresso/20 rounded-lg px-2 py-1.5 text-sm bg-white"
+                                className="flex-1 border border-dark/20 rounded-lg px-2 py-1.5 text-sm bg-white"
                               />
                               <input
                                 type="number" min={0} value={cat.questionCount}
                                 onChange={(e) => resizeQuestions(round.id, cat.id, e.target.value)}
-                                className="w-14 border border-espresso/20 rounded-lg px-2 py-1.5 text-sm bg-white"
+                                className="w-14 border border-dark/20 rounded-lg px-2 py-1.5 text-sm bg-white"
                                 aria-label="Number of questions"
                               />
-                              <button onClick={() => removeCategory(round.id, cat.id)} aria-label="Remove category" className="text-coral shrink-0"><Trash2 size={14} /></button>
+                              <button onClick={() => removeCategory(round.id, cat.id)} aria-label="Remove category" className="text-alert-ink shrink-0"><Trash2 size={14} /></button>
                             </div>
                             <p className="text-xs text-muted -mt-1">
                               Question IDs use the prefix <span className="font-mono">{cat.prefix}</span>, derived from the category name above.
@@ -424,7 +424,7 @@ export default function SessionCreate() {
                               />
                               <button
                                 onClick={() => applyCommonDefault(round.id, cat.id)}
-                                className="flex items-center gap-1 text-teal text-xs font-medium border border-teal/40 rounded-lg px-2 py-1.5"
+                                className="flex items-center gap-1 text-primary text-xs font-medium border border-primary/40 rounded-lg px-2 py-1.5"
                               >
                                 <Wand2 size={12} /> Apply to all questions
                               </button>
@@ -455,18 +455,18 @@ export default function SessionCreate() {
 
                 <button
                   onClick={() => addCategory(round.id)}
-                  className="self-start border border-dashed border-teal/50 text-teal text-xs font-semibold rounded-lg px-3 py-2 flex items-center gap-1"
+                  className="self-start border border-dashed border-primary/50 text-primary text-xs font-semibold rounded-lg px-3 py-2 flex items-center gap-1"
                 >
                   <Plus size={13} /> Add category
                 </button>
               </div>
             ))}
 
-            <button onClick={addRound} className="border border-dashed border-espresso/30 text-espresso text-sm font-semibold rounded-xl py-3 flex items-center justify-center gap-1">
+            <button onClick={addRound} className="border border-dashed border-dark/30 text-dark text-sm font-semibold rounded-xl py-3 flex items-center justify-center gap-1">
               <Plus size={15} /> Add round
             </button>
 
-            <div className="bg-card border border-gold/40 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div className="bg-card border border-highlight/40 rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <p className="font-display text-base">Tie-breaker round</p>
                 {tieBreaker.enabled && (
@@ -475,7 +475,7 @@ export default function SessionCreate() {
                     <input
                       type="number" min={1} value={tieBreaker.questionCount}
                       onChange={(e) => setTieBreaker({ ...tieBreaker, questionCount: e.target.value })}
-                      className="w-14 border border-espresso/25 rounded-lg px-2 py-1 text-xs bg-cream"
+                      className="w-14 border border-dark/25 rounded-lg px-2 py-1 text-xs bg-cream"
                     />
                   </div>
                 )}
@@ -486,29 +486,29 @@ export default function SessionCreate() {
         )}
 
         {step === 2 && (
-          <div className="bg-card border border-espresso/10 rounded-xl p-3.5 flex flex-col gap-2.5">
+          <div className="bg-card border border-dark/10 rounded-xl p-3.5 flex flex-col gap-2.5">
             {teams.map((team, i) => (
               <div key={i} className="flex items-center gap-2">
                 <input
                   value={team} onChange={(e) => updateTeam(i, e.target.value)}
                   placeholder={`Team ${i + 1} name`}
-                  className="flex-1 border border-espresso/25 rounded-lg px-3 py-2.5 bg-cream"
+                  className="flex-1 border border-dark/25 rounded-lg px-3 py-2.5 bg-cream"
                 />
-                <button onClick={() => removeTeam(i)} aria-label="Remove team" className="text-coral"><Trash2 size={18} /></button>
+                <button onClick={() => removeTeam(i)} aria-label="Remove team" className="text-alert-ink"><Trash2 size={18} /></button>
               </div>
             ))}
-            <button onClick={addTeam} className="self-start flex items-center gap-1 text-teal text-sm font-semibold mt-1">
+            <button onClick={addTeam} className="self-start flex items-center gap-1 text-primary text-sm font-semibold mt-1">
               <Plus size={16} /> Add team
             </button>
           </div>
         )}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-espresso px-4 py-3.5 flex gap-3">
+      <div className="fixed bottom-0 left-0 right-0 bg-dark px-4 py-3.5 flex gap-3">
         <button onClick={handleBack} className="flex-1 border border-cream/40 text-cream font-semibold rounded-lg py-3.5 text-sm">
           Back
         </button>
-        <button onClick={handleNext} className="flex-[2] bg-teal text-cream font-semibold rounded-lg py-3.5 text-sm">
+        <button onClick={handleNext} className="flex-[2] bg-primary text-cream font-semibold rounded-lg py-3.5 text-sm">
           {step < 2 ? `Next \u00b7 ${STEPS[step + 1]}` : 'Start session'}
         </button>
       </div>

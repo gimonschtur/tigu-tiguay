@@ -1,20 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap");
-/* Barako Coastal palette (see ui_design/trivia-tracker-design-system.md) */
+/* Tigu-Tiguay brand palette (see ui_design/trivia-tracker-design-system.md) */
 :root {
-  --md-primary-fg-color: #3B2417;
-  --md-primary-fg-color--light: #5A3A27;
-  --md-primary-fg-color--dark: #2A190F;
-  --md-primary-bg-color: #F1E4D0;
-  --md-accent-fg-color: #1F7A72;
-  --md-typeset-a-color: #1F7A72;
+  --md-primary-fg-color: #264C78;
+  --md-primary-fg-color--light: #47678C;
+  --md-primary-fg-color--dark: #1D395A;
+  --md-primary-bg-color: #F5EBD7;
+  --md-accent-fg-color: #253E35;
+  --md-typeset-a-color: #253E35;
 }
 [data-md-color-scheme="default"] {
   --md-default-bg-color: #FBF6EC;
-  --md-code-bg-color: #F1E4D0;
+  --md-code-bg-color: #F5EBD7;
 }
 [data-md-color-scheme="slate"] {
-  --md-typeset-a-color: #3FB5A9;
-  --md-accent-fg-color: #3FB5A9;
+  --md-typeset-a-color: #F2B544;
+  --md-accent-fg-color: #F2B544;
 }
 .md-typeset h1, .md-typeset h2 { font-family: "Fraunces", Georgia, serif; }
 /* Diagrams (see javascripts/diagrams.js): natural size, scroll sideways. */
@@ -23,7 +23,7 @@
   -webkit-overflow-scrolling: touch;
   margin: 1em 0;
   padding: .6rem;
-  border: 1px solid rgba(59, 36, 23, .12);
+  border: 1px solid rgba(38, 76, 120, .12);
   border-radius: 10px;
   background: var(--md-default-bg-color);
   cursor: zoom-in;

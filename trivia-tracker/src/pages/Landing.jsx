@@ -6,8 +6,8 @@ export default function Landing() {
   const pastSessions = getPastSessions();
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
-      <div className="h-13 bg-espresso" style={{ height: 52 }} />
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
+      <div className="h-13 bg-dark" style={{ height: 52 }} />
       <div className="flex-1 flex flex-col justify-center px-7 gap-10">
         <div>
           <h1 className="font-display text-4xl leading-tight">Tigu-Tiguay</h1>
@@ -15,10 +15,10 @@ export default function Landing() {
         </div>
 
         <div className="flex flex-col gap-3.5">
-          <button onClick={() => navigate('/create')} className="bg-teal text-cream font-semibold py-4.5 rounded-xl" style={{ padding: '18px' }}>
+          <button onClick={() => navigate('/create')} className="bg-primary text-cream font-semibold py-4.5 rounded-xl" style={{ padding: '18px' }}>
             Start a session
           </button>
-          <button onClick={() => navigate('/join')} className="border border-espresso/35 text-espresso font-semibold rounded-xl" style={{ padding: '18px' }}>
+          <button onClick={() => navigate('/join')} className="border border-dark/35 text-dark font-semibold rounded-xl" style={{ padding: '18px' }}>
             Join a session
           </button>
         </div>

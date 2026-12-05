@@ -26,18 +26,18 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
-      <div className="bg-espresso text-cream px-4 py-3.5 flex items-center justify-between">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
+      <div className="bg-dark text-cream px-4 py-3.5 flex items-center justify-between">
         <h1 className="font-display text-lg">Tigu-Tiguay</h1>
-        <span className="text-xs font-semibold tracking-wide text-gold">SCORE TRACKER</span>
+        <span className="text-xs font-semibold tracking-wide text-highlight">SCORE TRACKER</span>
       </div>
 
       <div className="p-4 flex flex-col gap-3.5">
-        <div className="bg-card border border-espresso/10 rounded-xl p-3.5 flex items-center gap-3.5">
-          <div className="w-16 h-16 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.espresso)_0_4px,theme(colors.card)_4px_8px)] shrink-0" />
+        <div className="bg-card border border-dark/10 rounded-xl p-3.5 flex items-center gap-3.5">
+          <div className="w-16 h-16 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.dark)_0_4px,theme(colors.card)_4px_8px)] shrink-0" />
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted mb-0.5">JOIN CODE</p>
-            <p className="font-body text-2xl font-extrabold tracking-widest text-espresso">{session.joinCode}</p>
+            <p className="font-body text-2xl font-extrabold tracking-widest text-dark">{session.joinCode}</p>
             <p className="text-xs text-muted mt-0.5">Scan or enter to view scores</p>
           </div>
         </div>
@@ -45,19 +45,19 @@ export default function Home() {
         <div className="flex gap-2">
           <button
             onClick={() => navigate('/leaderboard')}
-            className="flex-[1.2] bg-teal text-cream text-sm font-semibold py-3 rounded-xl flex items-center justify-center gap-1.5"
+            className="flex-[1.2] bg-primary text-cream text-sm font-semibold py-3 rounded-xl flex items-center justify-center gap-1.5"
           >
             <Trophy size={15} /> Leaderboard
           </button>
           <button
             onClick={() => navigate('/deduct')}
-            className="flex-1 border border-coral text-coral text-sm font-semibold py-3 rounded-xl"
+            className="flex-1 border border-alert text-alert-ink text-sm font-semibold py-3 rounded-xl"
           >
             Deduct
           </button>
           <button
             onClick={() => setShowEndConfirm(true)}
-            className="flex-1 border border-espresso/30 text-espresso text-sm font-semibold py-3 rounded-xl"
+            className="flex-1 border border-dark/30 text-dark text-sm font-semibold py-3 rounded-xl"
           >
             End session
           </button>
@@ -65,7 +65,7 @@ export default function Home() {
 
         <button
           onClick={() => navigate('/manage-teams')}
-          className="flex items-center justify-between bg-card border border-espresso/10 rounded-xl px-3.5 py-2.5"
+          className="flex items-center justify-between bg-card border border-dark/10 rounded-xl px-3.5 py-2.5"
         >
           <span className="text-xs text-muted truncate flex-1 text-left">
             {teamsInOrder.map((t) => t.name).join(' · ')}
@@ -75,7 +75,7 @@ export default function Home() {
 
         <button
           onClick={() => navigate('/display')}
-          className="flex items-center justify-center gap-2 border border-espresso/20 text-espresso text-xs font-semibold rounded-xl px-3.5 py-2.5"
+          className="flex items-center justify-center gap-2 border border-dark/20 text-dark text-xs font-semibold rounded-xl px-3.5 py-2.5"
         >
           <MonitorPlay size={14} /> Open display mode
         </button>
@@ -92,7 +92,7 @@ export default function Home() {
               <button
                 key={round.id}
                 onClick={() => firstUnscored && navigate(`/score/${firstUnscored.id}`)}
-                className="bg-card border border-dashed border-gold/60 rounded-xl px-3.5 py-2.5 flex items-center justify-between"
+                className="bg-card border border-dashed border-highlight/60 rounded-xl px-3.5 py-2.5 flex items-center justify-between"
               >
                 <span className="font-display text-base">Tie-breaker</span>
                 <span className="text-xs text-muted">{scoredQ} / {totalQ}</span>
@@ -106,7 +106,7 @@ export default function Home() {
                 <p className="font-display text-base">{round.name}</p>
                 <span className="text-xs text-muted">{scoredQ} / {totalQ}</span>
               </div>
-              <div className="bg-card border border-espresso/10 rounded-xl overflow-hidden">
+              <div className="bg-card border border-dark/10 rounded-xl overflow-hidden">
                 {round.categories.map((cat, i) => {
                   const catScored = cat.questions.filter((q) => q.status === 'scored').length;
                   const inProgress = catScored > 0 && catScored < cat.questions.length;
@@ -115,10 +115,10 @@ export default function Home() {
                     <button
                       key={cat.id}
                       onClick={() => firstUnscored && navigate(`/score/${firstUnscored.id}`)}
-                      className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left ${i > 0 ? 'border-t border-espresso/5' : ''} ${inProgress ? 'bg-teal/5' : ''}`}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left ${i > 0 ? 'border-t border-dark/5' : ''} ${inProgress ? 'bg-primary/5' : ''}`}
                     >
                       <span className={`text-sm ${inProgress ? 'font-semibold' : ''}`}>{cat.name}</span>
-                      <span className={`text-xs font-medium ${catScored === cat.questions.length && cat.questions.length > 0 ? 'text-teal' : inProgress ? 'text-teal' : 'text-muted'}`}>
+                      <span className={`text-xs font-medium ${catScored === cat.questions.length && cat.questions.length > 0 ? 'text-primary' : inProgress ? 'text-primary' : 'text-muted'}`}>
                         {inProgress ? `In progress · ${catScored} / ${cat.questions.length}` : `${catScored} / ${cat.questions.length}`}
                       </span>
                     </button>
@@ -133,7 +133,7 @@ export default function Home() {
       <PersistentPane session={session} teams={teamsInOrder} />
 
       {showEndConfirm && (
-        <div className="fixed inset-0 bg-espresso/55 flex items-center justify-center p-5 z-40">
+        <div className="fixed inset-0 bg-dark/55 flex items-center justify-center p-5 z-40">
           <div className="bg-card rounded-2xl p-6 max-w-xs w-full flex flex-col gap-4">
             <h2 className="font-display text-2xl">End session?</h2>
             <p className="text-sm leading-relaxed">
@@ -145,8 +145,8 @@ export default function Home() {
               <div className="flex justify-between text-sm"><span className="text-muted">Current leader</span><span className="font-semibold">{leader ? `${leader.name} · ${leader.total}` : '—'}</span></div>
             </div>
             <div className="flex flex-col gap-2.5">
-              <button onClick={handleEndSession} className="bg-coral text-cream font-semibold py-3.5 rounded-lg">End session</button>
-              <button onClick={() => setShowEndConfirm(false)} className="border border-espresso/30 text-espresso font-semibold py-3.5 rounded-lg">Cancel</button>
+              <button onClick={handleEndSession} className="bg-alert text-cream font-semibold py-3.5 rounded-lg">End session</button>
+              <button onClick={() => setShowEndConfirm(false)} className="border border-dark/30 text-dark font-semibold py-3.5 rounded-lg">Cancel</button>
             </div>
           </div>
         </div>

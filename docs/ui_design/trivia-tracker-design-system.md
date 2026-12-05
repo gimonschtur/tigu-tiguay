@@ -1,43 +1,70 @@
-# Trivia Score Tracker — Visual Design System: Barako Coastal
+# Trivia Score Tracker — Visual Design System
 
-Reference document for the app's visual identity, grounded in the actual
-venue (ThirdTry Coffee, Borongan, Eastern Samar). Use this to keep future
-mockups and UI decisions consistent.
+Reference for the app's visual identity. It uses the Tigu-Tiguay brand
+palette (December 2026), which replaced the earlier Barako Coastal palette.
+Use this to keep future mockups and UI decisions consistent.
+
+The colours live in one file, `brand/palette.json` in the
+[tigutiguay_toolkit](https://github.com/gimonschtur/tigutiguay_toolkit)
+repo. The app, the toolkit site, the category icons, and the Google tools
+all read from it. Change a colour there, not here.
 
 ---
 
 ## Color Palette
 
-| Swatch | Hex       | Name           | Role                                                                             |
-|--------|-----------|----------------|----------------------------------------------------------------------------------|
-| 🟫     | `#3B2417` | Espresso brown | Structural chrome — top bar, persistent pane, primary text on light backgrounds  |
-| ⬜      | `#F1E4D0` | Warm cream     | Primary background                                                               |
-| 🟩     | `#1F7A72` | Coastal teal   | Primary action — "add point" button, positive scoring actions                    |
-| 🟨     | `#C98A2B` | Marigold gold  | Highlight/emphasis — leaderboard #1 spot, top-team badges, key callouts          |
-| 🟧     | `#D9714E` | Soft coral     | Deduction/alert actions — point deduction button, warnings, confirmation prompts |
+| Role | Hex | Name | Use |
+|---|---|---|---|
+| `dark` | `#264C78` | Deep blue | Structural chrome — top bar, persistent pane, primary text on light backgrounds |
+| `background` | `#F5EBD7` | Warm cream | Primary background |
+| `surface` | `#FBF6EC` | Light cream | Cards and panels on the cream background |
+| `primary` | `#253E35` | Forest green | Primary action — "add point" button, positive scoring actions, links |
+| `highlight` | `#F2B544` | Mustard | Highlight/emphasis — leaderboard #1 spot, top-team badges, key callouts |
+| `alert` | `#E94F37` | Tomato red | Deduction/alert actions — point deduction button, warnings, delete |
+| `muted` | `#5A6B80` | Slate blue | Secondary text — question counters, timestamps, helper labels |
+| `highlightLight` | `#FCEDD0` | Pale mustard | Cells you type in (Google tools) |
+| `border` | `#D9DEE5` | Pale slate | Card borders and dividers |
 
-**Supporting neutral:** `#FBF6EC` (card background, one shade lighter than the
-primary cream) — use for individual team rows/cards sitting on the main
-cream background, so cards read as distinct surfaces.
+### Text tones for light backgrounds
 
-**Muted text:** `#8A6A4A` (a desaturated brown) — use for secondary text
-like question counters, timestamps, or helper labels.
+Mustard and tomato are too bright to read as small text on cream. For text
+and icons on `background` or `surface`, the app uses darker tones made from
+the same colours:
+
+| Token | Made from | Hex | Contrast on cream |
+|---|---|---|---|
+| `highlight-ink` | Mustard, 45% darker | `#856425` | 4.6:1 |
+| `alert-ink` | Tomato red, 30% darker | `#A33727` | 5.7:1 |
+
+On deep-blue chrome, plain mustard reads well (4.8:1), so text there uses
+`highlight`.
 
 ### Semantic usage rules
-- **Teal** = adding points / primary confirming actions. Never use for deduction.
-- **Coral** = deducting points / destructive or warning actions. Never use for adding points.
-- **Gold** = status/rank highlight only (leaderboard leader, badges). Not a button color.
-- **Espresso brown** = structural surfaces (bars, panes), not buttons.
-- Avoid using more than one accent (teal/gold/coral) in the same interactive control — each color should map to one meaning throughout the app.
+- **Forest green** = adding points / primary confirming actions. Never use for deduction.
+- **Tomato red** = deducting points / destructive or warning actions. Never use for adding points.
+- **Mustard** = status/rank highlight only (leaderboard leader, badges). Not a button colour. Put deep-blue text on a mustard fill, never cream.
+- **Deep blue** = structural surfaces (bars, panes) and body text, not buttons.
+- Avoid using more than one accent (green/mustard/tomato) in the same interactive control — each colour maps to one meaning throughout the app.
+
+### Contrast check
+
+| Pair | Ratio | Result |
+|---|---|---|
+| Deep blue text on cream | 7.4:1 | Pass |
+| Slate blue text on cream | 4.6:1 | Pass |
+| Cream text on forest green | 9.8:1 | Pass |
+| Mustard text on deep blue | 4.8:1 | Pass |
+| Deep blue text on mustard | 4.8:1 | Pass |
+| Cream text on tomato red | 3.2:1 | Large or bold text only |
 
 ---
 
 ## Typography
 
-| Role                 | Typeface | Notes                                                                            |
-|----------------------|----------|----------------------------------------------------------------------------------|
-| Display / headers    | Fraunces | Warm serif with personality — round titles, category names, leaderboard headings |
-| Body / UI / numerals | Manrope  | Clean geometric sans — team names, labels, buttons, and all score numbers        |
+| Role | Typeface | Notes |
+|---|---|---|
+| Display / headers | Fraunces | Warm serif with personality — round titles, category names, leaderboard headings |
+| Body / UI / numerals | Manrope | Clean geometric sans — team names, labels, buttons, and all score numbers |
 
 **Numerals rule:** All score values must use tabular figures (fixed-width
 digits) so numbers don't visually shift as they update live — this matters
@@ -47,23 +74,7 @@ for legibility during fast-paced scoring.
 
 ## Layout Principles
 
-- Warm cream base, with espresso brown reserved for chrome (top bar, bottom persistent pane) — not full-screen backgrounds.
-- Cards (team rows, question cards) sit on the cream background using the lighter `#FBF6EC` surface, with soft rounded corners (~12px).
-- One accent color per interactive element — no gradients, no mixed accent buttons.
+- Warm cream base, with deep blue reserved for chrome (top bar, bottom persistent pane) — not full-screen backgrounds. Display mode for the projector is the one exception.
+- Cards (team rows, question cards) sit on the cream background using the lighter `surface` colour, with soft rounded corners (~12px).
+- One accent colour per interactive element — no gradients, no mixed accent buttons.
 - Icons: simple outline style, no filled/decorative icon sets, to match the flat/clean aesthetic.
-
----
-
-## How to keep this available in future conversations
-
-This file is currently saved as a project output, not part of the
-Project's permanent file set. To make sure future chats in this Project
-can reference it automatically:
-
-1. Download this file from the conversation.
-2. Open your Claude Project settings and upload it into the Project's
-   knowledge/files section.
-
-Once it's part of the Project files (alongside your requirements docs),
-any future conversation in this Project will have it available the same
-way the requirements documents are available now.

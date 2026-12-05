@@ -20,12 +20,12 @@ export default function PersistentPane({ session, teams, currentQuestionId }) {
 
   return (
     <>
-      <div className="bg-espresso sticky bottom-0">
+      <div className="bg-dark sticky bottom-0">
         <div className="flex gap-1.5 px-2.5 pt-2.5 pb-2 overflow-x-auto">
           {teams.map((t) => (
             <div key={t.id} className="flex-1 min-w-[74px] bg-white/10 rounded-lg px-2 py-1.5">
               <p className="text-[10px] text-cream/65 truncate">{t.name}</p>
-              <p className={`text-sm font-semibold leading-tight ${t.id === leaderId ? 'text-gold' : 'text-cream'}`}>{t.total}</p>
+              <p className={`text-sm font-semibold leading-tight ${t.id === leaderId ? 'text-highlight' : 'text-cream'}`}>{t.total}</p>
             </div>
           ))}
         </div>
@@ -37,7 +37,7 @@ export default function PersistentPane({ session, teams, currentQuestionId }) {
               <button
                 key={tab.key}
                 onClick={() => (tab.action ? tab.action() : navigate(tab.path))}
-                className={`flex-1 py-3 flex flex-col items-center gap-1 text-xs font-medium ${active ? 'text-gold' : 'text-cream/80'}`}
+                className={`flex-1 py-3 flex flex-col items-center gap-1 text-xs font-medium ${active ? 'text-highlight' : 'text-cream/80'}`}
               >
                 <Icon size={16} />
                 {tab.label}

@@ -257,12 +257,12 @@ function LiveScoringInner() {
   const pointsLabel = question.defaultPointValue === 1 ? 'Worth 1 pt' : `Worth up to ${question.defaultPointValue} pts`;
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
       <TopBar label={`${round.name} · ${category.name}`} />
 
       <div className="flex-1 p-4 flex flex-col gap-3.5">
         {isNewCategory && (
-          <div className="bg-teal text-cream rounded-xl px-4 py-3 flex items-center justify-between">
+          <div className="bg-primary text-cream rounded-xl px-4 py-3 flex items-center justify-between">
             <span className="text-sm font-semibold">Now in: {category.name}</span>
             <span className="text-xs opacity-80">{round.name}</span>
           </div>
@@ -278,7 +278,7 @@ function LiveScoringInner() {
               <div
                 key={q.id}
                 className={`flex-1 h-1.5 rounded-full ${
-                  q.id === question.id ? 'bg-espresso' : q.status === 'scored' ? 'bg-teal' : 'bg-espresso/15'
+                  q.id === question.id ? 'bg-dark' : q.status === 'scored' ? 'bg-primary' : 'bg-dark/15'
                 }`}
               />
             ))}
@@ -287,7 +287,7 @@ function LiveScoringInner() {
 
         <div className="flex items-baseline justify-between">
           <div>
-            <p className={`text-xs mb-0.5 ${question.status === 'scored' ? 'text-gold font-semibold tracking-wide' : 'text-muted'}`}>
+            <p className={`text-xs mb-0.5 ${question.status === 'scored' ? 'text-highlight-ink font-semibold tracking-wide' : 'text-muted'}`}>
               {question.status === 'scored' ? 'EDITING SCORED QUESTION' : 'Question'}
             </p>
             <p className="font-display text-3xl font-extrabold">{question.id}</p>
@@ -299,7 +299,7 @@ function LiveScoringInner() {
         <button
           onClick={toggleBulk}
           aria-pressed={bulkOn}
-          className={`h-[52px] rounded-xl border-[1.5px] border-teal flex items-center justify-center gap-2.5 font-extrabold ${bulkOn ? 'bg-teal text-cream' : 'text-teal'}`}
+          className={`h-[52px] rounded-xl border-[1.5px] border-primary flex items-center justify-center gap-2.5 font-extrabold ${bulkOn ? 'bg-primary text-cream' : 'text-primary'}`}
         >
           {bulkOn ? <Check size={18} strokeWidth={2.6} /> : <Users size={18} />}
           <span className="text-base">
@@ -317,7 +317,7 @@ function LiveScoringInner() {
               <div
                 key={team.id}
                 className={`bg-card rounded-xl p-3.5 flex flex-col gap-2.5 border ${
-                  hasError ? 'border-coral' : stagedValue > 0 ? 'border-teal' : 'border-espresso/10'
+                  hasError ? 'border-alert' : stagedValue > 0 ? 'border-primary' : 'border-dark/10'
                 }`}
               >
                 <span className="text-base font-medium truncate">{team.name}</span>
@@ -332,7 +332,7 @@ function LiveScoringInner() {
                           onClick={() => selectTapValue(team.id, v)}
                           aria-pressed={active}
                           className={`flex-1 h-12 rounded-lg text-base font-extrabold ${
-                            active ? 'bg-teal text-cream' : 'border border-teal text-teal'
+                            active ? 'bg-primary text-cream' : 'border border-primary text-primary'
                           }`}
                         >
                           {v}
@@ -347,8 +347,8 @@ function LiveScoringInner() {
                         onClick={() => selectFullMarks(team.id)}
                         className={`flex-[2] h-12 rounded-lg text-base font-extrabold ${
                           ['quick', 'bulk'].includes(stagedVia[team.id]) && stagedValue === question.defaultPointValue
-                            ? 'bg-teal text-cream'
-                            : 'border border-teal text-teal'
+                            ? 'bg-primary text-cream'
+                            : 'border border-primary text-primary'
                         }`}
                       >
                         Full marks · {question.defaultPointValue}
@@ -356,7 +356,7 @@ function LiveScoringInner() {
                       <button
                         onClick={() => openCustom(team.id)}
                         className={`flex-1 h-12 rounded-lg text-sm font-semibold ${
-                          customOpen[team.id] ? 'bg-gold text-espresso' : 'border border-gold text-gold'
+                          customOpen[team.id] ? 'bg-highlight text-dark' : 'border border-highlight text-highlight-ink'
                         }`}
                       >
                         Custom
@@ -372,7 +372,7 @@ function LiveScoringInner() {
                           value={staged[team.id] ?? ''}
                           onChange={(e) => handleCustomChange(team.id, e.target.value)}
                           className={`w-16 border rounded-lg px-1.5 py-2 text-center text-sm font-semibold bg-cream ${
-                            hasError ? 'border-coral text-coral' : 'border-gold'
+                            hasError ? 'border-alert text-alert-ink' : 'border-highlight'
                           }`}
                         />
                       </div>
@@ -380,7 +380,7 @@ function LiveScoringInner() {
                   </div>
                 )}
 
-                {hasError && <p className="text-coral text-xs font-medium">{errors[team.id]}</p>}
+                {hasError && <p className="text-alert-ink text-xs font-medium">{errors[team.id]}</p>}
               </div>
             );
           })}
@@ -392,11 +392,11 @@ function LiveScoringInner() {
           </p>
           <div className="flex gap-3">
             {!isFirstQuestion && (
-              <button onClick={handleBack} className="flex-1 border border-espresso/30 text-espresso font-semibold py-3.5 rounded-xl">
+              <button onClick={handleBack} className="flex-1 border border-dark/30 text-dark font-semibold py-3.5 rounded-xl">
                 Back
               </button>
             )}
-            <button onClick={handleSaveAndNext} className={`${isFirstQuestion ? 'w-full' : 'flex-[2]'} bg-teal text-cream font-semibold py-3.5 rounded-xl`}>
+            <button onClick={handleSaveAndNext} className={`${isFirstQuestion ? 'w-full' : 'flex-[2]'} bg-primary text-cream font-semibold py-3.5 rounded-xl`}>
               Save and next question
             </button>
           </div>
@@ -406,26 +406,26 @@ function LiveScoringInner() {
       <PersistentPane session={session} teams={teams} currentQuestionId={question.id} />
 
       {toast && (
-        <div role="status" className="fixed left-4 right-4 bottom-[200px] z-30 bg-espresso text-cream rounded-xl px-3.5 py-3 flex items-center gap-2.5 shadow-lg">
+        <div role="status" className="fixed left-4 right-4 bottom-[200px] z-30 bg-dark text-cream rounded-xl px-3.5 py-3 flex items-center gap-2.5 shadow-lg">
           <span className="flex-1 text-[13px] leading-snug">{toast.message}</span>
-          <button onClick={toast.undo} className="text-[13px] font-extrabold text-gold">Undo</button>
+          <button onClick={toast.undo} className="text-[13px] font-extrabold text-highlight">Undo</button>
         </div>
       )}
 
       {showOverwriteConfirm && (
-        <div className="fixed inset-0 bg-espresso/55 flex items-end z-40">
+        <div className="fixed inset-0 bg-dark/55 flex items-end z-40">
           <div className="bg-card w-full rounded-t-2xl px-5 pt-6 pb-8 flex flex-col gap-4">
             <p className="font-display text-2xl">Overwrite scores?</p>
             <p className="text-sm leading-relaxed">
               {question.id} was already scored. Saving will overwrite the recorded scores with the staged values shown above. The change is logged in the audit trail.
             </p>
             <div className="flex gap-3">
-              <button onClick={() => setShowOverwriteConfirm(false)} className="flex-1 border border-espresso/30 rounded-lg py-3.5 text-sm font-semibold">
+              <button onClick={() => setShowOverwriteConfirm(false)} className="flex-1 border border-dark/30 rounded-lg py-3.5 text-sm font-semibold">
                 Cancel
               </button>
               <button
                 onClick={() => { setShowOverwriteConfirm(false); commitSave(); }}
-                className="flex-1 bg-coral text-cream rounded-lg py-3.5 text-sm font-semibold"
+                className="flex-1 bg-alert text-cream rounded-lg py-3.5 text-sm font-semibold"
               >
                 Overwrite
               </button>

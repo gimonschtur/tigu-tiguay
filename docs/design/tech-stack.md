@@ -52,18 +52,21 @@ which sets the palette for every Tigu-Tiguay tool. Before each `dev` and
 `build`, `scripts/sync-palette.mjs` copies it from the toolkit site into
 `src/palette.json`. If the site can't be reached, the build keeps the saved
 copy. `tailwind.config.js` maps each palette role to a token, used as class
-names such as `bg-espresso` and `text-teal`. `vite.config.js` uses the same
+names such as `bg-dark` and `text-primary`. Tokens are named by role, so a
+palette change never makes a class name wrong. `vite.config.js` uses the same
 file for the manifest colours.
 
 | Token | Palette role | Default hex | Meaning |
 |---|---|---|---|
-| `espresso` | `dark` | `#3B2417` | Chrome: top bar, persistent pane |
-| `cream` | `background` | `#F1E4D0` | Page background |
+| `dark` | `dark` | `#264C78` | Chrome: top bar, persistent pane; body text |
+| `cream` | `background` | `#F5EBD7` | Page background |
 | `card` | `surface` | `#FBF6EC` | Card surfaces |
-| `teal` | `primary` | `#1F7A72` | Add points, primary actions, "staged/on" state |
-| `gold` | `highlight` | `#C98A2B` | Leader highlight, editing-scored-question badge, Custom entry |
-| `coral` | `alert` | `#D9714E` | Deductions, destructive actions, errors |
-| `muted` | `muted` | `#8A6A4A` | Secondary text |
+| `primary` | `primary` | `#253E35` | Add points, primary actions, "staged/on" state |
+| `highlight` | `highlight` | `#F2B544` | Leader highlight, editing-scored-question badge, Custom entry |
+| `highlight-ink` | `highlight`, 45% darker | `#856425` | Highlight text and icons on cream or card |
+| `alert` | `alert` | `#E94F37` | Deductions, destructive actions, errors |
+| `alert-ink` | `alert`, 30% darker | `#A33727` | Alert text and icons on cream or card |
+| `muted` | `muted` | `#5A6B80` | Secondary text |
 
 A palette change reaches the app at its next Netlify build. The app icons in
 `public/` are images and keep their colours.

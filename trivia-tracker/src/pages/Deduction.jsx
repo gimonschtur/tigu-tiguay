@@ -25,7 +25,7 @@ export default function Deduction() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
       <TopBar label="Deduct points" />
 
       <div className="flex-1 p-4 flex flex-col gap-4">
@@ -35,10 +35,10 @@ export default function Deduction() {
             <button
               key={t.id}
               onClick={() => setTeamId(t.id)}
-              className={`bg-card rounded-xl px-4 py-3.5 flex items-center justify-between border ${teamId === t.id ? 'border-2 border-coral' : 'border-espresso/10'}`}
+              className={`bg-card rounded-xl px-4 py-3.5 flex items-center justify-between border ${teamId === t.id ? 'border-2 border-alert' : 'border-dark/10'}`}
             >
               <span className={`text-sm ${teamId === t.id ? 'font-semibold' : ''}`}>{t.name}</span>
-              <span className={`text-sm font-extrabold ${teamId === t.id ? 'text-espresso' : 'text-muted'}`}>{t.total}</span>
+              <span className={`text-sm font-extrabold ${teamId === t.id ? 'text-dark' : 'text-muted'}`}>{t.total}</span>
             </button>
           ))}
         </div>
@@ -49,7 +49,7 @@ export default function Deduction() {
             <input
               type="number" min={1} max={100} value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-28 border border-espresso/25 rounded-xl px-3.5 py-3.5 text-center text-2xl font-extrabold bg-card"
+              className="w-28 border border-dark/25 rounded-xl px-3.5 py-3.5 text-center text-2xl font-extrabold bg-card"
             />
             <span className="text-xs text-muted">Whole number, 1–100</span>
           </div>
@@ -60,20 +60,20 @@ export default function Deduction() {
           <input
             value={reason} onChange={(e) => setReason(e.target.value)}
             placeholder="Phone used during round"
-            className="border border-espresso/25 rounded-xl px-3.5 py-3.5 text-sm bg-card"
+            className="border border-dark/25 rounded-xl px-3.5 py-3.5 text-sm bg-card"
           />
         </div>
 
-        {error && <p className="text-coral text-sm">{error}</p>}
+        {error && <p className="text-alert-ink text-sm">{error}</p>}
 
         <div className="mt-auto flex flex-col gap-2.5">
           {selected && (
             <p className="text-sm text-center">
               {selected.name}: <strong>{selected.total}</strong> &rarr;{' '}
-              <strong className="text-coral">{Math.max(0, selected.total - (Number(amount) || 0))}</strong>
+              <strong className="text-alert-ink">{Math.max(0, selected.total - (Number(amount) || 0))}</strong>
             </p>
           )}
-          <button onClick={apply} className="bg-coral text-cream font-semibold py-3.5 rounded-xl">
+          <button onClick={apply} className="bg-alert text-cream font-semibold py-3.5 rounded-xl">
             Deduct {amount || 0} points
           </button>
         </div>

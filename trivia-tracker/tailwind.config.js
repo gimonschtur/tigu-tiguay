@@ -4,18 +4,32 @@ import { readFileSync } from 'node:fs';
 // brand/palette.json before each build (scripts/sync-palette.mjs).
 const palette = JSON.parse(readFileSync(new URL('./src/palette.json', import.meta.url), 'utf8'));
 
+// Mixes a colour with black (amount < 0) or white (amount > 0), from -1 to 1.
+// Same formula as the toolkit's brand/palette.py.
+const shade = (hex, amount) => {
+  const target = amount > 0 ? 255 : 0;
+  return '#' + [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16))
+    .map((c) => Math.round(c + (target - c) * Math.abs(amount)).toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        espresso: palette.dark,
+        // Named by role, not by colour, so a palette change never makes a name wrong.
+        dark: palette.dark,
         cream: palette.background,
         card: palette.surface,
-        teal: palette.primary,
-        gold: palette.highlight,
-        coral: palette.alert,
+        primary: palette.primary,
+        // `ink` is a darker tone for text and icons on cream or card,
+        // where the bright colour alone is too faint to read.
+        highlight: { DEFAULT: palette.highlight, ink: shade(palette.highlight, -0.45) },
+        alert: { DEFAULT: palette.alert, ink: shade(palette.alert, -0.3) },
         muted: palette.muted,
       },
       fontFamily: {

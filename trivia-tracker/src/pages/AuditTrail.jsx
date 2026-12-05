@@ -25,7 +25,7 @@ export default function AuditTrail() {
   };
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
       <TopBar label="Audit trail" />
 
       <div className="flex-1 p-4 flex flex-col gap-3">
@@ -34,7 +34,7 @@ export default function AuditTrail() {
             <button
               key={key}
               onClick={() => { setFilterType(key); setFilterValue(''); }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold ${filterType === key ? 'bg-espresso text-cream' : 'border border-espresso/30 text-espresso'}`}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold ${filterType === key ? 'bg-dark text-cream' : 'border border-dark/30 text-dark'}`}
             >
               {key[0].toUpperCase() + key.slice(1)}
             </button>
@@ -43,7 +43,7 @@ export default function AuditTrail() {
         <select
           value={filterValue}
           onChange={(e) => setFilterValue(e.target.value)}
-          className="border border-espresso/25 rounded-lg px-3 py-2 text-sm bg-card"
+          className="border border-dark/25 rounded-lg px-3 py-2 text-sm bg-card"
         >
           <option value="">All {filterType}s</option>
           {optionsFor[filterType].map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
@@ -54,14 +54,14 @@ export default function AuditTrail() {
         <div className="flex flex-col gap-2">
           {entries.length === 0 && <p className="text-muted text-sm">No point changes yet.</p>}
           {entries.map((e) => {
-            const color = e.type === 'correction' ? 'text-gold' : e.pointValue >= 0 ? 'text-teal' : 'text-coral';
+            const color = e.type === 'correction' ? 'text-highlight-ink' : e.pointValue >= 0 ? 'text-primary' : 'text-alert-ink';
             const meta = e.type === 'deduction'
               ? `Deduction${e.reason ? ` · ${e.reason}` : ''} · ${new Date(e.timestamp).toLocaleTimeString()}`
               : e.type === 'correction'
                 ? `${e.questionId} · edited · ${new Date(e.timestamp).toLocaleTimeString()}`
                 : `${e.questionId} · ${new Date(e.timestamp).toLocaleTimeString()}`;
             return (
-              <div key={e.id} className={`bg-card rounded-xl px-3.5 py-3 flex items-center justify-between border ${e.type === 'correction' ? 'border-gold' : 'border-espresso/10'}`}>
+              <div key={e.id} className={`bg-card rounded-xl px-3.5 py-3 flex items-center justify-between border ${e.type === 'correction' ? 'border-highlight' : 'border-dark/10'}`}>
                 <div>
                   <p className="text-sm font-semibold">{teamName(e.teamId)}</p>
                   <p className="text-xs text-muted">{meta}</p>

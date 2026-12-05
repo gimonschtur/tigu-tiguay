@@ -23,8 +23,8 @@ export default function Join() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col">
-      <div className="bg-espresso text-cream px-4 py-3.5 flex items-center gap-3">
+    <div className="min-h-screen bg-cream text-dark flex flex-col">
+      <div className="bg-dark text-cream px-4 py-3.5 flex items-center gap-3">
         <button onClick={() => navigate('/')} className="text-sm font-semibold">Back</button>
         <span className="flex-1 text-center font-display text-lg">Join a session</span>
         <span className="w-10" />
@@ -37,12 +37,12 @@ export default function Join() {
 
         <div className="flex flex-col gap-2.5">
           <p className="text-xs font-semibold tracking-wide text-muted">JOIN AS</p>
-          <div className="flex gap-1.5 bg-card border border-espresso/10 rounded-xl p-1">
+          <div className="flex gap-1.5 bg-card border border-dark/10 rounded-xl p-1">
             {[['viewer', 'Viewer'], ['display', 'Display']].map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => setMode(key)}
-                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold ${mode === key ? 'bg-espresso text-cream' : 'text-muted'}`}
+                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold ${mode === key ? 'bg-dark text-cream' : 'text-muted'}`}
               >
                 {label}
               </button>
@@ -62,23 +62,23 @@ export default function Join() {
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="ABC123"
             maxLength={6}
-            className="bg-card border border-espresso/25 rounded-xl px-4 py-4 text-center text-2xl font-extrabold tracking-widest"
+            className="bg-card border border-dark/25 rounded-xl px-4 py-4 text-center text-2xl font-extrabold tracking-widest"
           />
         </div>
 
-        <button onClick={handleJoin} className="bg-teal text-cream font-semibold py-3.5 rounded-xl">
+        <button onClick={handleJoin} className="bg-primary text-cream font-semibold py-3.5 rounded-xl">
           Join
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-espresso/15" />
+          <div className="flex-1 h-px bg-dark/15" />
           <span className="text-xs text-muted">or</span>
-          <div className="flex-1 h-px bg-espresso/15" />
+          <div className="flex-1 h-px bg-dark/15" />
         </div>
 
-        <div className="bg-card border border-espresso/10 rounded-xl p-6 flex flex-col items-center gap-3.5">
+        <div className="bg-card border border-dark/10 rounded-xl p-6 flex flex-col items-center gap-3.5">
           <div className="w-36 h-36 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.muted)_0_6px,theme(colors.cream)_6px_12px)]" />
-          <button className="border border-espresso/30 rounded-lg px-5 py-3 text-sm font-semibold">Scan QR code</button>
+          <button className="border border-dark/30 rounded-lg px-5 py-3 text-sm font-semibold">Scan QR code</button>
         </div>
       </div>
     </div>
