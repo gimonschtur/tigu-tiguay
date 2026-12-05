@@ -299,7 +299,7 @@ function LiveScoringInner() {
         <button
           onClick={toggleBulk}
           aria-pressed={bulkOn}
-          className={`h-[52px] rounded-xl border-[1.5px] border-primary flex items-center justify-center gap-2.5 font-extrabold ${bulkOn ? 'bg-primary text-cream' : 'text-primary'}`}
+          className={`h-[52px] rounded-xl border-[1.5px] border-primary flex items-center justify-center gap-2.5 font-extrabold ${bulkOn ? 'bg-primary text-cream' : 'text-primary-ink'}`}
         >
           {bulkOn ? <Check size={18} strokeWidth={2.6} /> : <Users size={18} />}
           <span className="text-base">
@@ -332,7 +332,7 @@ function LiveScoringInner() {
                           onClick={() => selectTapValue(team.id, v)}
                           aria-pressed={active}
                           className={`flex-1 h-12 rounded-lg text-base font-extrabold ${
-                            active ? 'bg-primary text-cream' : 'border border-primary text-primary'
+                            active ? 'bg-primary text-cream' : 'border border-primary text-primary-ink'
                           }`}
                         >
                           {v}
@@ -348,7 +348,7 @@ function LiveScoringInner() {
                         className={`flex-[2] h-12 rounded-lg text-base font-extrabold ${
                           ['quick', 'bulk'].includes(stagedVia[team.id]) && stagedValue === question.defaultPointValue
                             ? 'bg-primary text-cream'
-                            : 'border border-primary text-primary'
+                            : 'border border-primary text-primary-ink'
                         }`}
                       >
                         Full marks · {question.defaultPointValue}

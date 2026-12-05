@@ -45,7 +45,7 @@ export default function NavigateSheet({ session, currentQuestionId, onClose }) {
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium text-dark flex-1">{cat.name}</span>
-                        <span className="text-xs font-medium text-primary">{scoredCount} / {cat.questions.length}</span>
+                        <span className="text-xs font-medium text-primary-ink">{scoredCount} / {cat.questions.length}</span>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {cat.questions.map((q) => (
@@ -56,7 +56,7 @@ export default function NavigateSheet({ session, currentQuestionId, onClose }) {
                               q.id === currentQuestionId
                                 ? 'bg-dark text-cream'
                                 : q.status === 'scored'
-                                  ? 'bg-primary/15 text-primary'
+                                  ? 'bg-primary/15 text-primary-ink'
                                   : 'border border-dark/20 text-muted'
                             }`}
                           >

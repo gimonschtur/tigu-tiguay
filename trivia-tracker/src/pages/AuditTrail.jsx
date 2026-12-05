@@ -54,7 +54,7 @@ export default function AuditTrail() {
         <div className="flex flex-col gap-2">
           {entries.length === 0 && <p className="text-muted text-sm">No point changes yet.</p>}
           {entries.map((e) => {
-            const color = e.type === 'correction' ? 'text-highlight-ink' : e.pointValue >= 0 ? 'text-primary' : 'text-alert-ink';
+            const color = e.type === 'correction' ? 'text-highlight-ink' : e.pointValue >= 0 ? 'text-dark' : 'text-alert-ink';
             const meta = e.type === 'deduction'
               ? `Deduction${e.reason ? ` · ${e.reason}` : ''} · ${new Date(e.timestamp).toLocaleTimeString()}`
               : e.type === 'correction'

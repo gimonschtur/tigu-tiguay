@@ -1,9 +1,9 @@
 {
   "dark": "#253E35",
-  "header": "#E94F37",
+  "header": "#264C78",
   "background": "#F5EBD7",
   "surface": "#FBF6EC",
-  "primary": "#264C78",
+  "primary": "#E94F37",
   "highlight": "#F2B544",
   "alert": "#E94F37",
   "muted": "#5A6B80",

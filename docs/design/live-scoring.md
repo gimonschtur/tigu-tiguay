@@ -106,7 +106,7 @@ separate: it shows whenever the question is scored, change or not.
 ## Category banner and position
 
 - **Position:** "Question X of Y" and a bar with one segment per question
-  (current = forest green, scored = deep blue, others faded) (FR-M45).
+  (current = forest green, scored = tomato red, others faded) (FR-M45).
 - **Banner:** shown when `location.state.fromCategoryId` differs from this
   question's category, with a 60 ms vibration (FR-M46, UX-M33). Save and
   next and Back set that state; the Navigate sheet does not.

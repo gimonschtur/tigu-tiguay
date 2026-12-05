@@ -118,7 +118,7 @@ export default function Home() {
                       className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left ${i > 0 ? 'border-t border-dark/5' : ''} ${inProgress ? 'bg-primary/5' : ''}`}
                     >
                       <span className={`text-sm ${inProgress ? 'font-semibold' : ''}`}>{cat.name}</span>
-                      <span className={`text-xs font-medium ${catScored === cat.questions.length && cat.questions.length > 0 ? 'text-primary' : inProgress ? 'text-primary' : 'text-muted'}`}>
+                      <span className={`text-xs font-medium ${catScored === cat.questions.length && cat.questions.length > 0 ? 'text-primary-ink' : inProgress ? 'text-primary-ink' : 'text-muted'}`}>
                         {inProgress ? `In progress · ${catScored} / ${cat.questions.length}` : `${catScored} / ${cat.questions.length}`}
                       </span>
                     </button>

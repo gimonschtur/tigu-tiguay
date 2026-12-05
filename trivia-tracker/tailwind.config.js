@@ -26,7 +26,7 @@ export default {
         header: palette.header,
         cream: palette.background,
         card: palette.surface,
-        primary: palette.primary,
+        primary: { DEFAULT: palette.primary, ink: shade(palette.primary, -0.3) },
         // `ink` is a darker tone for text and icons on cream or card,
         // where the bright colour alone is too faint to read.
         highlight: { DEFAULT: palette.highlight, ink: shade(palette.highlight, -0.45) },

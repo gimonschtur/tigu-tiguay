@@ -81,7 +81,7 @@ function PointField({ value, mode, onSelectButton, onCustomChange }) {
             key={b}
             type="button"
             onClick={() => onSelectButton(b)}
-            className={`w-7 h-7 rounded-md text-xs font-bold shrink-0 ${active ? 'bg-primary text-cream' : 'border border-primary text-primary'}`}
+            className={`w-7 h-7 rounded-md text-xs font-bold shrink-0 ${active ? 'bg-primary text-cream' : 'border border-primary text-primary-ink'}`}
           >
             {b}
           </button>
@@ -424,7 +424,7 @@ export default function SessionCreate() {
                               />
                               <button
                                 onClick={() => applyCommonDefault(round.id, cat.id)}
-                                className="flex items-center gap-1 text-primary text-xs font-medium border border-primary/40 rounded-lg px-2 py-1.5"
+                                className="flex items-center gap-1 text-primary-ink text-xs font-medium border border-primary/40 rounded-lg px-2 py-1.5"
                               >
                                 <Wand2 size={12} /> Apply to all questions
                               </button>
@@ -455,7 +455,7 @@ export default function SessionCreate() {
 
                 <button
                   onClick={() => addCategory(round.id)}
-                  className="self-start border border-dashed border-primary/50 text-primary text-xs font-semibold rounded-lg px-3 py-2 flex items-center gap-1"
+                  className="self-start border border-dashed border-primary/50 text-primary-ink text-xs font-semibold rounded-lg px-3 py-2 flex items-center gap-1"
                 >
                   <Plus size={13} /> Add category
                 </button>
@@ -497,7 +497,7 @@ export default function SessionCreate() {
                 <button onClick={() => removeTeam(i)} aria-label="Remove team" className="text-alert-ink"><Trash2 size={18} /></button>
               </div>
             ))}
-            <button onClick={addTeam} className="self-start flex items-center gap-1 text-primary text-sm font-semibold mt-1">
+            <button onClick={addTeam} className="self-start flex items-center gap-1 text-primary-ink text-sm font-semibold mt-1">
               <Plus size={16} /> Add team
             </button>
           </div>

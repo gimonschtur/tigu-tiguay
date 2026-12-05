@@ -59,11 +59,12 @@ file for the manifest colours.
 | Token | Palette role | Default hex | Meaning |
 |---|---|---|---|
 | `dark` | `dark` | `#253E35` | Text; selected tabs; display-mode background |
-| `header` | `header` | `#E94F37` | Header bars: top bar, persistent pane, bottom action bars |
+| `header` | `header` | `#264C78` | Header bars: top bar, persistent pane, bottom action bars |
 | `cream` | `background` | `#F5EBD7` | Page background |
 | `card` | `surface` | `#FBF6EC` | Card surfaces |
-| `primary` | `primary` | `#264C78` | Add points, primary actions, "staged/on" state |
+| `primary` | `primary` | `#E94F37` | Add points, primary actions, "staged/on" state |
 | `highlight` | `highlight` | `#F2B544` | Leader highlight, editing-scored-question badge, Custom entry |
+| `primary-ink` | `primary`, 30% darker | `#A33727` | Primary text and icons on cream or card |
 | `highlight-ink` | `highlight`, 45% darker | `#856425` | Highlight text and icons on cream or card |
 | `alert` | `alert` | `#E94F37` | Deductions, destructive actions, errors |
 | `alert-ink` | `alert`, 30% darker | `#A33727` | Alert text and icons on cream or card |
