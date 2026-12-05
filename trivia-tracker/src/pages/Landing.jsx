@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { getPastSessions } from '../lib/repository';
+import TigoaLogo from '../components/TigoaLogo';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -9,9 +10,12 @@ export default function Landing() {
     <div className="min-h-screen bg-cream text-dark flex flex-col">
       <div className="h-13 bg-header" style={{ height: 52 }} />
       <div className="flex-1 flex flex-col justify-center px-7 gap-10">
-        <div>
-          <h1 className="font-display text-4xl leading-tight">Tigu-Tiguay</h1>
-          <p className="text-sm text-muted mt-1">Borongan trivia night &middot; ThirdTry Coffee</p>
+        <div className="flex flex-col items-start gap-5">
+          <TigoaLogo size={96} />
+          <div>
+            <h1 className="font-display text-4xl leading-tight">Tigu-Tiguay</h1>
+            <p className="text-sm text-muted mt-1">Borongan trivia night</p>
+          </div>
         </div>
 
         <div className="flex flex-col gap-3.5">

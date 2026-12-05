@@ -19,7 +19,7 @@ tigu-tiguay/
 │   │   ├── lib/
 │   │   │   ├── repository.js← data layer (all storage access)
 │   │   │   └── id.js        ← IDs, join codes, question prefixes
-│   │   ├── components/      ← TopBar, PersistentPane, NavigateSheet
+│   │   ├── components/      ← TopBar, PersistentPane, NavigateSheet, TigoaLogo
 │   │   └── pages/           ← one component per route (12 pages)
 │   └── tests/
 │       └── repository.test.mjs ← Node tests for the data layer
