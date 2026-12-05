@@ -23,6 +23,7 @@ export default {
       colors: {
         // Named by role, not by colour, so a palette change never makes a name wrong.
         dark: palette.dark,
+        header: palette.header,
         cream: palette.background,
         card: palette.surface,
         primary: palette.primary,

@@ -52,16 +52,17 @@ which sets the palette for every Tigu-Tiguay tool. Before each `dev` and
 `build`, `scripts/sync-palette.mjs` copies it from the toolkit site into
 `src/palette.json`. If the site can't be reached, the build keeps the saved
 copy. `tailwind.config.js` maps each palette role to a token, used as class
-names such as `bg-dark` and `text-primary`. Tokens are named by role, so a
+names such as `bg-header` and `text-primary`. Tokens are named by role, so a
 palette change never makes a class name wrong. `vite.config.js` uses the same
 file for the manifest colours.
 
 | Token | Palette role | Default hex | Meaning |
 |---|---|---|---|
-| `dark` | `dark` | `#264C78` | Chrome: top bar, persistent pane; body text |
+| `dark` | `dark` | `#253E35` | Text; selected tabs; display-mode background |
+| `header` | `header` | `#E94F37` | Header bars: top bar, persistent pane, bottom action bars |
 | `cream` | `background` | `#F5EBD7` | Page background |
 | `card` | `surface` | `#FBF6EC` | Card surfaces |
-| `primary` | `primary` | `#253E35` | Add points, primary actions, "staged/on" state |
+| `primary` | `primary` | `#264C78` | Add points, primary actions, "staged/on" state |
 | `highlight` | `highlight` | `#F2B544` | Leader highlight, editing-scored-question badge, Custom entry |
 | `highlight-ink` | `highlight`, 45% darker | `#856425` | Highlight text and icons on cream or card |
 | `alert` | `alert` | `#E94F37` | Deductions, destructive actions, errors |

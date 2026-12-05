@@ -14,7 +14,7 @@ export default defineConfig({
         name: 'Tigu-Tiguay Trivia Tracker',
         short_name: 'Tigu-Tiguay',
         description: 'Trivia night score tracker for Borongan trivia events',
-        theme_color: palette.dark,
+        theme_color: palette.header,
         background_color: palette.background,
         display: 'standalone',
         start_url: '/',

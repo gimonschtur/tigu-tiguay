@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const PALETTE_URL = 'https://gimonschtur.github.io/tigutiguay_toolkit/brand/palette.json';
-const ROLES = ['dark', 'background', 'surface', 'primary', 'highlight', 'alert', 'muted', 'highlightLight', 'border'];
+const ROLES = ['dark', 'header', 'background', 'surface', 'primary', 'highlight', 'alert', 'muted', 'highlightLight', 'border'];
 const target = new URL('../src/palette.json', import.meta.url);
 
 try {

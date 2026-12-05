@@ -7,7 +7,7 @@ export default function PastSessions() {
 
   return (
     <div className="min-h-screen bg-cream text-dark flex flex-col">
-      <div className="bg-dark text-cream px-4 py-3.5 flex items-center gap-3">
+      <div className="bg-header text-cream px-4 py-3.5 flex items-center gap-3">
         <button onClick={() => navigate('/')} className="text-sm font-semibold">Back</button>
         <span className="flex-1 text-center font-display text-lg">Past sessions</span>
         <span className="w-10" />

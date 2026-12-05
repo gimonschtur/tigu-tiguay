@@ -29,10 +29,10 @@
         noteBkgColor: '#1D395A', noteTextColor: '#F5EBD7',
       } : {
         fontSize: '13px',
-        background: '#FBF6EC', primaryColor: '#F5EBD7', primaryTextColor: '#264C78',
-        primaryBorderColor: '#5A6B80', lineColor: '#264C78', secondaryColor: '#DDE6E1',
-        tertiaryColor: '#FBF6EC', noteBkgColor: '#FCEDD0', noteTextColor: '#264C78',
-        actorBkg: '#F5EBD7', actorBorder: '#264C78',
+        background: '#FBF6EC', primaryColor: '#F5EBD7', primaryTextColor: '#253E35',
+        primaryBorderColor: '#5A6B80', lineColor: '#253E35', secondaryColor: '#DDE6E1',
+        tertiaryColor: '#FBF6EC', noteBkgColor: '#FCEDD0', noteTextColor: '#253E35',
+        actorBkg: '#F5EBD7', actorBorder: '#253E35',
       },
     };
   }

@@ -330,7 +330,7 @@ export default function SessionCreate() {
 
   return (
     <div className="min-h-screen bg-cream text-dark flex flex-col pb-24">
-      <div className="bg-dark text-cream px-4 py-3.5 flex items-center gap-3">
+      <div className="bg-header text-cream px-4 py-3.5 flex items-center gap-3">
         <button onClick={handleBack} className="text-sm font-semibold">Back</button>
         <span className="flex-1 text-center font-display text-lg">New session</span>
         <span className="w-10" />
@@ -504,7 +504,7 @@ export default function SessionCreate() {
         )}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-dark px-4 py-3.5 flex gap-3">
+      <div className="fixed bottom-0 left-0 right-0 bg-header px-4 py-3.5 flex gap-3">
         <button onClick={handleBack} className="flex-1 border border-cream/40 text-cream font-semibold rounded-lg py-3.5 text-sm">
           Back
         </button>

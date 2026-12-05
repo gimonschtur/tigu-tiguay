@@ -27,9 +27,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-cream text-dark flex flex-col">
-      <div className="bg-dark text-cream px-4 py-3.5 flex items-center justify-between">
+      <div className="bg-header text-cream px-4 py-3.5 flex items-center justify-between">
         <h1 className="font-display text-lg">Tigu-Tiguay</h1>
-        <span className="text-xs font-semibold tracking-wide text-highlight">SCORE TRACKER</span>
+        <span className="text-xs font-semibold tracking-wide text-cream">SCORE TRACKER</span>
       </div>
 
       <div className="p-4 flex flex-col gap-3.5">

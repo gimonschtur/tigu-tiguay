@@ -7,7 +7,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-cream text-dark flex flex-col">
-      <div className="h-13 bg-dark" style={{ height: 52 }} />
+      <div className="h-13 bg-header" style={{ height: 52 }} />
       <div className="flex-1 flex flex-col justify-center px-7 gap-10">
         <div>
           <h1 className="font-display text-4xl leading-tight">Tigu-Tiguay</h1>

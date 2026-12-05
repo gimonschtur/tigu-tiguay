@@ -18,8 +18,8 @@ categories.
 
 **Visual identity:** Tigu-Tiguay brand palette — see
 `trivia-tracker-design-system.md` for the full palette, typography, and
-semantic color rules (forest green = add points, tomato red = deduct points,
-mustard = leaderboard highlight, deep blue = structural chrome).
+semantic color rules (deep blue = add points, tomato red = deduct points
+and header bars, mustard = leaderboard highlight, forest green = text).
 
 **Platform:** The app must work on both mobile and desktop/web viewports
 without loss of function. Prototype the live scoring and leaderboard
