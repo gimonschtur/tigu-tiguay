@@ -66,8 +66,8 @@ file for the manifest colours.
 | `highlight` | `highlight` | `#F2B544` | Leader highlight, editing-scored-question badge, Custom entry |
 | `primary-ink` | `primary`, 30% darker | `#A33727` | Primary text and icons on cream or card |
 | `highlight-ink` | `highlight`, 45% darker | `#856425` | Highlight text and icons on cream or card |
-| `alert` | `alert` | `#E94F37` | Deductions, destructive actions, errors |
-| `alert-ink` | `alert`, 30% darker | `#A33727` | Alert text and icons on cream or card |
+| `alert` | `alert` | `#A33727` | Deductions, destructive actions, errors |
+| `alert-ink` | `alert`, 30% darker | `#72271B` | Alert text and icons on cream or card |
 | `muted` | `muted` | `#5A6B80` | Secondary text |
 
 A palette change reaches the app at its next Netlify build. The app icons in

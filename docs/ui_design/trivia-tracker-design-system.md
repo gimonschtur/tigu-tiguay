@@ -21,7 +21,7 @@ all read from it. Change a colour there, not here.
 | `surface` | `#FBF6EC` | Light cream | Cards and panels on the cream background |
 | `primary` | `#E94F37` | Tomato red | Primary action — "add point" button, positive scoring actions, links |
 | `highlight` | `#F2B544` | Mustard | Highlight/emphasis — leaderboard #1 spot, top-team badges, key callouts |
-| `alert` | `#E94F37` | Tomato red | Deduction/alert actions — point deduction button, warnings, delete |
+| `alert` | `#A33727` | Brick red | Deduction/alert actions — point deduction button, warnings, delete |
 | `muted` | `#5A6B80` | Slate blue | Secondary text — question counters, timestamps, helper labels |
 | `highlightLight` | `#FCEDD0` | Pale mustard | Cells you type in (Google tools) |
 | `border` | `#D9DEE5` | Pale slate | Card borders and dividers |
@@ -36,22 +36,18 @@ the same colours:
 |---|---|---|---|
 | `primary-ink` | Tomato red, 30% darker | `#A33727` | 5.7:1 |
 | `highlight-ink` | Mustard, 45% darker | `#856425` | 4.6:1 |
-| `alert-ink` | Tomato red, 30% darker | `#A33727` | 5.7:1 |
+| `alert-ink` | Brick red, 30% darker | `#72271B` | 8.8:1 |
 
 In the persistent pane, the leader's score chip uses a mustard fill with
 forest-green text, and the active tab uses a light overlay.
 
 ### Semantic usage rules
-- **Tomato red** = adding points / primary confirming actions, and also deductions (see the note below).
-- **Tomato red** = deducting points / destructive or warning actions.
-
-> **Open issue:** `primary` and `alert` are both tomato red, so adding and
-> deducting points share a colour. The audit trail shows added points in forest
-> green to keep the two apart.
+- **Tomato red** = adding points / primary confirming actions. Never use for deduction.
+- **Brick red** = deducting points / destructive or warning actions. Never use for adding points.
 - **Mustard** = status/rank highlight only (leaderboard leader, badges). Not a button colour. Put forest-green text on a mustard fill, never cream.
 - **Deep blue** = header bars only, not buttons.
 - **Forest green** = text and selected-tab fills, not buttons.
-- Avoid using more than one accent (mustard/tomato) in the same interactive control — each colour maps to one meaning throughout the app.
+- Avoid using more than one accent (tomato/mustard/brick) in the same interactive control — each colour maps to one meaning throughout the app.
 
 ### Contrast check
 
@@ -62,6 +58,7 @@ forest-green text, and the active tab uses a light overlay.
 | Cream text on deep blue (header bars) | 7.4:1 | Pass |
 | Forest green text on mustard | 6.3:1 | Pass |
 | Cream text on tomato red (buttons) | 3.2:1 | Large or bold text only |
+| Cream text on brick red (delete, deduct) | 5.7:1 | Pass |
 | Mustard text on tomato red | 2.0:1 | Fail — don't use |
 
 ---
