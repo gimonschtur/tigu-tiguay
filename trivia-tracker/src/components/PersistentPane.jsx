@@ -9,7 +9,8 @@ export default function PersistentPane({ session, teams, currentQuestionId }) {
   const [navigateOpen, setNavigateOpen] = useState(false);
   // Displayed in the order given (team-number order, matching every other
   // screen) — never resorted by score here, unlike the leaderboard itself.
-  const leaderId = teams.reduce((max, t) => (t.total > (max?.total ?? -1) ? t : max), null)?.id;
+  // Every team on the top score is highlighted; nobody is while all are at 0.
+  const top = Math.max(0, ...teams.map((t) => t.total));
 
   const tabs = [
     { key: 'home', label: 'Home', icon: Home, path: '/home' },
@@ -23,7 +24,7 @@ export default function PersistentPane({ session, teams, currentQuestionId }) {
       <div className="bg-header sticky bottom-0">
         <div className="flex gap-1.5 px-2.5 pt-2.5 pb-2 overflow-x-auto">
           {teams.map((t) => (
-            <div key={t.id} className={`flex-1 min-w-[74px] rounded-lg px-2 py-1.5 ${t.id === leaderId ? 'bg-highlight text-dark' : 'bg-white/10 text-cream'}`}>
+            <div key={t.id} className={`flex-1 min-w-[74px] rounded-lg px-2 py-1.5 ${top > 0 && t.total === top ? 'bg-highlight text-dark' : 'bg-white/10 text-cream'}`}>
               <p className="text-[10px] font-medium truncate">{t.name}</p>
               <p className="text-sm font-semibold leading-tight">{t.total}</p>
             </div>

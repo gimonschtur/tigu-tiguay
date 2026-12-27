@@ -100,10 +100,10 @@ sequenceDiagram
     participant LS as localStorage
     U->>D: pick team, amount (default 1), optional reason
     D->>D: validate 1–100
-    D->>R: appendAuditEntry({ type: deduction, pointValue: -n })
+    D->>R: applyDeduction(teamId, n, reason)
     R->>LS: save session
     D-->>U: back to /home
-    Note over R: Totals floor at 0 (FR-M22)
+    Note over R: Capped at the team's total (FR-M22, FR-M54)
 ```
 
 ## Ending a session

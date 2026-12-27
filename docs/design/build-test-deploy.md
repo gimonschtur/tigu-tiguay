@@ -34,6 +34,9 @@ Docs, from `docs-site/`:
 | 12 | Team renaming (FR-M28) |
 | 13 | Category-derived question prefixes (FR-M34, FR-M35, FR-M37) |
 | 14–16 | Zero corrections and their limits (FR-M32, FR-M50) |
+| 17–18 | Capped deductions and undo (FR-M54, FR-M55) |
+| 19 | Tied ranks (FR-M53) |
+| 20–22 | Late teams, clock changes, safe question IDs (FR-M11, FR-M56, FR-M57) |
 
 UI behavior (staging, the all-teams toggle, banners) has no automated tests
 yet; it is checked by hand or with a Playwright script at phone size

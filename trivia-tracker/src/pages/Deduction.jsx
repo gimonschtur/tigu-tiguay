@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getActiveSession, appendAuditEntry, getTeamsInOrder } from '../lib/repository';
+import { getActiveSession, applyDeduction, getTeamsInOrder } from '../lib/repository';
 import PersistentPane from '../components/PersistentPane';
 import TopBar from '../components/TopBar';
 
@@ -12,7 +12,6 @@ export default function Deduction() {
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
 
-  if (!session) { navigate('/'); return null; }
   const teams = getTeamsInOrder(session);
   const selected = teams.find((t) => t.id === teamId);
 
@@ -20,7 +19,7 @@ export default function Deduction() {
     const n = Number(amount);
     if (!teamId) { setError('Select a team'); return; }
     if (!Number.isInteger(n) || n < 1 || n > 100) { setError('Enter a whole number from 1 to 100'); return; }
-    appendAuditEntry({ teamId, questionId: null, roundId: null, categoryId: null, pointValue: -n, type: 'deduction', reason: reason || null });
+    if (!applyDeduction(teamId, n, reason.trim())) { setError(`${selected.name} has no points to deduct`); return; }
     navigate('/home');
   }
 

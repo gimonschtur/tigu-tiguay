@@ -5,7 +5,6 @@ import { getActiveSession, getLeaderboard, clearActiveSession } from '../lib/rep
 export default function FinalResults() {
   const navigate = useNavigate();
   const session = getActiveSession();
-  if (!session) { navigate('/'); return null; }
   const teams = getLeaderboard(session);
 
   return (
@@ -14,9 +13,9 @@ export default function FinalResults() {
       <p className="text-muted text-sm mb-6">Session ended &middot; view-only</p>
 
       <div className="w-full max-w-sm flex flex-col gap-2 mb-8">
-        {teams.map((team, i) => (
-          <div key={team.id} className={`flex items-center justify-between rounded-xl p-3 border ${i === 0 ? 'bg-highlight/20 border-highlight' : 'bg-card border-dark/10'}`}>
-            <span className="font-medium text-sm">{i + 1}. {team.name}</span>
+        {teams.map((team) => (
+          <div key={team.id} className={`flex items-center justify-between rounded-xl p-3 border ${team.leading ? 'bg-highlight/20 border-highlight' : 'bg-card border-dark/10'}`}>
+            <span className="font-medium text-sm">{team.rank}. {team.name}</span>
             <span className="font-display text-lg">{team.total}</span>
           </div>
         ))}

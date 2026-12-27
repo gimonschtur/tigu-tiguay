@@ -214,5 +214,67 @@ console.log('\n16. Re-zeroing an already-zero team writes nothing new');
   assert('no duplicate zero-correction entries written', repo.getAuditEntries(s, { teamId: 't1', questionId: 'AA01' }).length === 2);
 }
 
+console.log('\n17. Deductions cap at the team\u2019s total \u2014 FR-M22, FR-M54');
+{
+  freshSession();
+  assert('nothing is recorded for a team at zero', repo.applyDeduction('t1', 5) === null);
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { t1: '2' });
+  repo.applyDeduction('t1', 10, 'phone');
+  repo.saveQuestionScores('AA02', 'r1', 'c1', { t1: '2' });
+  assert('points earned after a capped deduction count in full', repo.getTeamTotal(repo.getActiveSession(), 't1') === 2);
+}
+
+console.log('\n18. Undoing a deduction \u2014 FR-M55');
+{
+  freshSession();
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { t1: '2' });
+  const d = repo.applyDeduction('t1', 1);
+  assert('undo is recorded', repo.undoDeduction(d.id) !== null);
+  assert('a second undo does nothing', repo.undoDeduction(d.id) === null);
+  const s = repo.getActiveSession();
+  assert('points are restored', repo.getTeamTotal(s, 't1') === 2);
+  assert('original deduction stays in the trail', s.auditEntries.length === 3);
+  assert('team no longer counts as deducted', repo.hasDeduction(s, 't1') === false);
+}
+
+console.log('\n19. Tied teams share a rank \u2014 FR-M53');
+{
+  freshSession();
+  assert('nobody leads at zero', repo.getLeaderboard(repo.getActiveSession()).every((t) => !t.leading));
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { t1: '2', t2: '2', t3: '1' });
+  const b = repo.getLeaderboard(repo.getActiveSession());
+  assert('ranks are 1, 1, 3', b.map((t) => t.rank).join() === '1,1,3');
+  assert('both top teams lead', b.map((t) => t.leading).join() === 'true,true,false');
+}
+
+console.log('\n20. Late team \u2014 FR-M56');
+{
+  freshSession();
+  const t = repo.addTeam('  Late  ');
+  assert('blank name is refused', repo.addTeam('  ') === null);
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { [t.id]: '2' });
+  assert('late team can score', repo.getTeamTotal(repo.getActiveSession(), t.id) === 2);
+  repo.endSession();
+  assert('no team can join an ended session', repo.addTeam('Too late') === null);
+}
+
+console.log('\n21. A correction wins even if the clock moved back \u2014 FR-M11');
+{
+  freshSession();
+  const now = Date.now;
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { t1: '2' });
+  Date.now = () => now() - 3600000;
+  repo.saveQuestionScores('AA01', 'r1', 'c1', { t1: '1' });
+  Date.now = now;
+  assert('latest saved value counts', repo.getTeamTotal(repo.getActiveSession(), 't1') === 1);
+}
+
+console.log('\n22. Question IDs are safe in an address \u2014 FR-M57');
+{
+  const { deriveCategoryPrefix } = await import('../src/lib/id.js');
+  const got = ['Movies / TV', '#Hugot Lines', '? Mystery', 'R&B', '\u{1F3B5}', 'Science'].map((n) => deriveCategoryPrefix(n, []));
+  assert('symbols and emoji are dropped', got.join() === 'MT,HL,MY,RB,XX,SC');
+}
+
 console.log(`\n${pass} passed, ${fail} failed\n`);
 process.exit(fail > 0 ? 1 : 0);

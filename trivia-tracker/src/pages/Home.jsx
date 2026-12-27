@@ -9,14 +9,12 @@ export default function Home() {
   const [session] = useState(getActiveSession());
   const [showEndConfirm, setShowEndConfirm] = useState(false);
 
-  if (!session) {
-    navigate('/');
-    return null;
-  }
-
   const teamsRanked = getLeaderboard(session);
   const teamsInOrder = getTeamsInOrder(session);
-  const leader = teamsRanked[0];
+  const leaders = teamsRanked.filter((t) => t.leading);
+  const leaderText = leaders.length === 0 ? '—'
+    : leaders.length === 1 ? `${leaders[0].name} · ${leaders[0].total}`
+      : `${leaders.length}-way tie · ${leaders[0].total}`;
   const allQuestions = getAllQuestionsFlat(session);
   const scoredCount = allQuestions.filter((q) => q.status === 'scored').length;
 
@@ -34,11 +32,10 @@ export default function Home() {
 
       <div className="p-4 flex flex-col gap-3.5">
         <div className="bg-card border border-dark/10 rounded-xl p-3.5 flex items-center gap-3.5">
-          <div className="w-16 h-16 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.dark)_0_4px,theme(colors.card)_4px_8px)] shrink-0" />
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted mb-0.5">JOIN CODE</p>
             <p className="font-body text-2xl font-extrabold tracking-widest text-dark">{session.joinCode}</p>
-            <p className="text-xs text-muted mt-0.5">Scan or enter to view scores</p>
+            <p className="text-xs text-muted mt-0.5">Works on this device only. Other phones can’t join yet.</p>
           </div>
         </div>
 
@@ -142,8 +139,13 @@ export default function Home() {
             <div className="bg-cream rounded-lg p-3.5 flex flex-col gap-2">
               <div className="flex justify-between text-sm"><span className="text-muted">Questions scored</span><span className="font-semibold">{scoredCount} of {allQuestions.length}</span></div>
               <div className="flex justify-between text-sm"><span className="text-muted">Unscored count as</span><span className="font-semibold">0 points</span></div>
-              <div className="flex justify-between text-sm"><span className="text-muted">Current leader</span><span className="font-semibold">{leader ? `${leader.name} · ${leader.total}` : '—'}</span></div>
+              <div className="flex justify-between text-sm"><span className="text-muted">Current leader</span><span className="font-semibold">{leaderText}</span></div>
             </div>
+            {leaders.length > 1 && (
+              <p className="text-sm font-semibold text-alert-ink">
+                {leaders.map((t) => t.name).join(', ')} are tied for first. Break the tie before ending.
+              </p>
+            )}
             <div className="flex flex-col gap-2.5">
               <button onClick={handleEndSession} className="bg-alert text-cream font-semibold py-3.5 rounded-lg">End session</button>
               <button onClick={() => setShowEndConfirm(false)} className="border border-dark/30 text-dark font-semibold py-3.5 rounded-lg">Cancel</button>

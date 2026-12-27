@@ -325,7 +325,7 @@ export default function SessionCreate() {
     if (finalTeams.length < 1) { alert('Add at least one team.'); return; }
 
     createSession({ rounds: finalRounds, teams: finalTeams });
-    navigate('/home');
+    navigate('/home', { replace: true });
   }
 
   return (

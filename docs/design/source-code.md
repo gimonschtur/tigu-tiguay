@@ -64,11 +64,11 @@ flowchart LR
 | `Join.jsx` | `/join` | Enter a code, pick Viewer or Display | `getActiveSession` |
 | `Home.jsx` | `/home` | Join code, teams, rounds with progress, end session | `getActiveSession`, `getLeaderboard`, `getTeamsInOrder`, `getAllQuestionsFlat`, `endSession` |
 | `LiveScoring.jsx` | `/score/:questionId` | Stage and save one question's scores | `getActiveSession`, `getTeamsInOrder`, `getLatestQuestionEntry`, `getAllQuestionsFlat`, `saveQuestionScores` |
-| `Leaderboard.jsx` | `/leaderboard` | Ranked totals by game, round, or category; opens Display | `getActiveSession`, `getLeaderboard`, `getTeamsInOrder`, `getTeamTotal` |
-| `DisplayMode.jsx` | `/display?view=` | Dark projector leaderboard, polls every 2 s | `getActiveSession`, `getLeaderboard`, `getTeamTotal` |
-| `Deduction.jsx` | `/deduct` | Apply a penalty immediately | `getActiveSession`, `getTeamsInOrder`, `appendAuditEntry` |
+| `Leaderboard.jsx` | `/leaderboard` | Ranked totals by game, round, or category; opens Display | `getActiveSession`, `getLeaderboard`, `getTeamsInOrder`, `hasDeduction` |
+| `DisplayMode.jsx` | `/display?view=` | Dark projector leaderboard, polls every 2 s | `getActiveSession`, `getLeaderboard` |
+| `Deduction.jsx` | `/deduct` | Apply a penalty immediately | `getActiveSession`, `getTeamsInOrder`, `applyDeduction` |
 | `AuditTrail.jsx` | `/audit` | Filterable history of every change | `getActiveSession`, `getAuditEntries`, `getTeamsInOrder` |
-| `ManageTeams.jsx` | `/manage-teams` | Rename teams mid-session | `getActiveSession`, `renameTeam` |
+| `ManageTeams.jsx` | `/manage-teams` | Rename or add teams mid-session | `getActiveSession`, `renameTeam`, `addTeam` |
 | `FinalResults.jsx` | `/leaderboard-final` | Final standings after ending | `getActiveSession`, `getLeaderboard`, `clearActiveSession` |
 | `PastSessions.jsx` | `/past-sessions` | List of ended sessions and winners | `getPastSessions`, `getLeaderboard`, `getAllQuestionsFlat` |
 
@@ -99,13 +99,16 @@ flowchart TB
 | `getActiveSession()` | | Read the active session (or `null`) |
 | `isReturningEditor()` | | True if this device created the still-active session (FR-M25) |
 | `saveQuestionScores(qId, roundId, catId, staged)` | ✔ | Commit one question's staged values in one batch; mark it scored |
-| `appendAuditEntry(entry)` | ✔ | Single immediate write, used for deductions |
+| `appendAuditEntry(entry)` | ✔ | Single immediate write, used by the deduction functions |
+| `applyDeduction(teamId, amount, reason)` | ✔ | Record a deduction, capped at the team's total |
+| `undoDeduction(entryId)` | ✔ | Reverse a deduction once |
+| `addTeam(name)` | ✔ | Add a late team at zero |
 | `renameTeam(teamId, name)` | ✔ | Rename at any time during an active session |
 | `endSession()` | ✔ | Lock the session, archive it to past sessions, drop the editor token |
 | `clearActiveSession()` | ✔ | Remove the active session after viewing final results |
 | `getPastSessions()` | | Archived sessions, newest first |
 | `getTeamTotal(session, teamId, { roundId?, categoryId? })` | | Derived total; latest entry per question, floored at 0 |
-| `getLeaderboard(session)` | | Teams sorted by total |
+| `getLeaderboard(session, scope?)` | | Teams sorted by total, with `rank`, `leading`, and `tied` |
 | `getTeamsInOrder(session)` | | Teams in creation order with totals (rows never jump) |
 | `getAuditEntries(session, filters)` | | Filter by round, category, question, team; newest first |
 | `getLatestQuestionEntry(session, qId, teamId)` | | The entry that currently counts for a team on a question |

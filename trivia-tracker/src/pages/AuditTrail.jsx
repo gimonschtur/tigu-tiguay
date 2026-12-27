@@ -1,17 +1,21 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { getActiveSession, getAuditEntries, getTeamsInOrder } from '../lib/repository';
+import { getActiveSession, getAuditEntries, getTeamsInOrder, undoDeduction, isDeductionUndone } from '../lib/repository';
 import PersistentPane from '../components/PersistentPane';
 import TopBar from '../components/TopBar';
 
 export default function AuditTrail() {
-  const navigate = useNavigate();
-  const [session] = useState(getActiveSession());
+  const [session, setSession] = useState(getActiveSession());
   const [filterType, setFilterType] = useState('round');
   const [filterValue, setFilterValue] = useState('');
 
-  if (!session) { navigate('/'); return null; }
   const teams = getTeamsInOrder(session);
+
+  // FR-M55
+  function handleUndo(entry) {
+    if (!window.confirm(`Give ${-entry.pointValue} back to ${teamName(entry.teamId)}?`)) return;
+    undoDeduction(entry.id);
+    setSession(getActiveSession());
+  }
 
   const filters = filterValue ? { [filterType === 'round' ? 'roundId' : filterType === 'category' ? 'categoryId' : filterType === 'question' ? 'questionId' : 'teamId']: filterValue } : {};
   const entries = getAuditEntries(session, filters);
@@ -55,7 +59,9 @@ export default function AuditTrail() {
           {entries.length === 0 && <p className="text-muted text-sm">No point changes yet.</p>}
           {entries.map((e) => {
             const color = e.type === 'correction' ? 'text-highlight-ink' : e.pointValue >= 0 ? 'text-dark' : 'text-alert-ink';
-            const meta = e.type === 'deduction'
+            const meta = e.type === 'deduction-undo'
+              ? `Deduction undone · ${new Date(e.timestamp).toLocaleTimeString()}`
+              : e.type === 'deduction'
               ? `Deduction${e.reason ? ` · ${e.reason}` : ''} · ${new Date(e.timestamp).toLocaleTimeString()}`
               : e.type === 'correction'
                 ? `${e.questionId} · edited · ${new Date(e.timestamp).toLocaleTimeString()}`
@@ -66,6 +72,9 @@ export default function AuditTrail() {
                   <p className="text-sm font-semibold">{teamName(e.teamId)}</p>
                   <p className="text-xs text-muted">{meta}</p>
                 </div>
+                {e.type === 'deduction' && session.status === 'active' && !isDeductionUndone(session, e.id) && (
+                  <button onClick={() => handleUndo(e)} className="ml-auto mr-3 border border-dark/30 rounded-lg px-3 py-2 text-xs font-semibold">Undo</button>
+                )}
                 <p className={`text-lg font-extrabold ${color}`}>{e.type !== 'correction' && e.pointValue >= 0 ? '+' : ''}{e.pointValue}</p>
               </div>
             );

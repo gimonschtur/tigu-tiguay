@@ -71,6 +71,50 @@ export function appendAuditEntry(entry) {
   return fullEntry;
 }
 
+// FR-M22/FR-M54: a deduction never takes more than the team has. The amount
+// is capped when it is recorded, so points earned later count in full instead
+// of paying off a hidden negative balance. Returns null if there is nothing
+// to deduct.
+export function applyDeduction(teamId, amount, reason) {
+  const session = getActiveSession();
+  if (!session || session.status !== 'active') return null;
+  const capped = Math.min(amount, getTeamTotal(session, teamId));
+  if (!(capped > 0)) return null;
+  return appendAuditEntry({
+    teamId, questionId: null, roundId: null, categoryId: null, pointValue: -capped, type: 'deduction', reason: reason || null,
+  });
+}
+
+// FR-M55: reverses a mistaken deduction. The original stays in the audit
+// trail; a matching entry gives the points back. Works once per deduction.
+export function undoDeduction(entryId) {
+  const session = getActiveSession();
+  const entry = session?.auditEntries.find((e) => e.id === entryId);
+  if (!entry || entry.type !== 'deduction' || isDeductionUndone(session, entryId)) return null;
+  return appendAuditEntry({
+    teamId: entry.teamId, questionId: null, roundId: null, categoryId: null, pointValue: -entry.pointValue, type: 'deduction-undo', undoes: entryId,
+  });
+}
+
+export function isDeductionUndone(session, entryId) {
+  return session.auditEntries.some((e) => e.undoes === entryId);
+}
+
+export function hasDeduction(session, teamId) {
+  return session.auditEntries.some((e) => e.type === 'deduction' && e.teamId === teamId && !isDeductionUndone(session, e.id));
+}
+
+// FR-M56: add a late team during an active session. It starts at zero.
+export function addTeam(name) {
+  const session = getActiveSession();
+  const trimmed = (name || '').trim();
+  if (!session || session.status !== 'active' || !trimmed) return null;
+  const team = { id: makeId('team'), name: trimmed };
+  session.teams.push(team);
+  save(SESSION_KEY, session);
+  return team;
+}
+
 // FR-M28: rename a team at any point during an active session, not just
 // during session creation.
 export function renameTeam(teamId, name) {
@@ -182,10 +226,9 @@ export function getTeamTotal(session, teamId, { roundId, categoryId } = {}) {
   let deductionSum = 0;
   for (const e of entries) {
     if (e.questionId) {
-      const existing = latestByQuestion.get(e.questionId);
-      // >= (not >) so that on a timestamp tie, the later-inserted entry wins —
-      // ties are realistic since Date.now() has only millisecond resolution.
-      if (!existing || e.timestamp >= existing.timestamp) latestByQuestion.set(e.questionId, e);
+      // Entries are only ever appended, so the last one in the array is the
+      // newest. Timestamps are not used: the phone's clock can move backwards.
+      latestByQuestion.set(e.questionId, e);
     } else {
       deductionSum += e.pointValue;
     }
@@ -194,10 +237,18 @@ export function getTeamTotal(session, teamId, { roundId, categoryId } = {}) {
   return Math.max(0, scoreSum + deductionSum); // FR-M22: floor at zero
 }
 
-export function getLeaderboard(session) {
-  return session.teams
-    .map((team) => ({ ...team, total: getTeamTotal(session, team.id) }))
+export function getLeaderboard(session, scope) {
+  const teams = session.teams
+    .map((team) => ({ ...team, total: getTeamTotal(session, team.id, scope) }))
     .sort((a, b) => b.total - a.total);
+  // FR-M53: tied teams share a rank (1, 1, 3). `leading` is true for every
+  // team on the top score, and for nobody while all teams are at zero.
+  return teams.map((t) => ({
+    ...t,
+    rank: teams.findIndex((o) => o.total === t.total) + 1,
+    leading: t.total > 0 && t.total === teams[0].total,
+    tied: teams.filter((o) => o.total === t.total).length > 1,
+  }));
 }
 
 // Same shape as getLeaderboard, but preserves team-number/creation order —
@@ -213,18 +264,15 @@ export function getAuditEntries(session, filters = {}) {
       && (!filters.categoryId || e.categoryId === filters.categoryId)
       && (!filters.questionId || e.questionId === filters.questionId)
       && (!filters.teamId || e.teamId === filters.teamId))
-    .sort((a, b) => b.timestamp - a.timestamp);
+    .reverse(); // newest first — entries are appended in order
 }
 
 // Returns the most recent entry for a given team on a given question, or
 // undefined if none exists. A plain .find() would return the FIRST match,
 // which is wrong once a correction entry exists alongside the original.
 export function getLatestQuestionEntry(session, questionId, teamId) {
-  const matches = session.auditEntries.filter((e) => e.questionId === questionId && e.teamId === teamId);
-  if (matches.length === 0) return undefined;
-  // >= so a timestamp tie favors the later-inserted entry (array order),
-  // not whichever one reduce() happened to see first.
-  return matches.reduce((latest, e) => (e.timestamp >= latest.timestamp ? e : latest));
+  // Array order, not timestamps — see getTeamTotal.
+  return session.auditEntries.filter((e) => e.questionId === questionId && e.teamId === teamId).at(-1);
 }
 
 export function getAllQuestionsFlat(session) {

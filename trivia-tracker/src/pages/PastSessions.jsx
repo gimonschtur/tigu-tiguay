@@ -17,7 +17,7 @@ export default function PastSessions() {
         {sessions.length === 0 && <p className="text-muted text-sm">No past sessions yet.</p>}
         {sessions.map((s) => {
           const leaders = getLeaderboard(s);
-          const winner = leaders[0];
+          const winners = leaders.filter((t) => t.leading);
           const questionCount = getAllQuestionsFlat(s).length;
           return (
             <div key={s.id} className="bg-card border border-dark/10 rounded-xl p-4 flex flex-col gap-2">
@@ -27,8 +27,14 @@ export default function PastSessions() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <span className="text-muted">Winner</span>
-                <span className="font-semibold text-highlight-ink">{winner?.name} &middot; {winner?.total}</span>
+                <span className="font-semibold text-highlight-ink">{winners.length ? `${winners.map((t) => t.name).join(' & ')} · ${winners[0].total}` : '—'}</span>
               </div>
+              <details className="text-sm">
+                <summary className="font-semibold text-primary-ink py-1">Full ranking</summary>
+                {leaders.map((t) => (
+                  <div key={t.id} className="flex justify-between py-1"><span>{t.rank}. {t.name}</span><span className="font-semibold">{t.total}</span></div>
+                ))}
+              </details>
               <p className="text-xs text-muted">{s.teams.length} teams &middot; {s.rounds.length} rounds &middot; {questionCount} questions</p>
             </div>
           );

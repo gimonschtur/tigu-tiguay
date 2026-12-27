@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Users, Check } from 'lucide-react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { getActiveSession, getTeamsInOrder, getLatestQuestionEntry, saveQuestionScores, getAllQuestionsFlat } from '../lib/repository';
 import PersistentPane from '../components/PersistentPane';
 import TopBar from '../components/TopBar';
@@ -29,21 +29,25 @@ function findQuestionContext(session, questionId) {
 // param, so those initializers never re-run.
 export default function LiveScoring() {
   const { questionId } = useParams();
-  return <LiveScoringInner key={questionId} />;
+  if (!findQuestionContext(getActiveSession(), questionId)) return <Navigate to="/home" replace />;
+  return <LiveScoringInner key={questionId} questionId={questionId} />;
 }
 
-function LiveScoringInner() {
-  const { questionId } = useParams();
+// A second tap this soon after a question opens belongs to the previous
+// question's button, so Save and Back ignore it (UX-M38).
+const DOUBLE_TAP_MS = 600;
+
+function LiveScoringInner({ questionId }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [session, setSession] = useState(getActiveSession());
   const toastTimer = useRef(null);
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
-  if (!session) { navigate('/'); return null; }
-  const ctx = findQuestionContext(session, questionId);
-  if (!ctx) { navigate('/home'); return null; }
-  const { round, category, question } = ctx;
+  const [openedAt] = useState(() => performance.now());
+  const isStrayTap = () => performance.now() - openedAt < DOUBLE_TAP_MS;
+
+  const { round, category, question } = findQuestionContext(session, questionId);
 
   // Position within the current category — "Question 3 of 5" — so it's
   // never ambiguous whether the tracker is mid-category or about to finish.
@@ -236,6 +240,7 @@ function LiveScoringInner() {
   }
 
   function handleSaveAndNext() {
+    if (isStrayTap()) return;
     if (!validateStaged()) return;
     if (question.status === 'scored' && hasActualChanges()) { setShowOverwriteConfirm(true); return; }
     commitSave();
@@ -249,6 +254,7 @@ function LiveScoringInner() {
   const isFirstQuestion = questionIndex === 0;
 
   function handleBack() {
+    if (isStrayTap()) return;
     const prev = allQuestions[questionIndex - 1];
     if (!prev) return;
     navigate(`/score/${prev.id}`, { state: { fromCategoryId: category.id } });

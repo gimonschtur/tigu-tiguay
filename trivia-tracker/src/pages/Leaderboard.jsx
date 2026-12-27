@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MonitorPlay } from 'lucide-react';
-import { getActiveSession, getLeaderboard, getTeamsInOrder, getTeamTotal } from '../lib/repository';
+import { getActiveSession, getLeaderboard, getTeamsInOrder, hasDeduction } from '../lib/repository';
 import PersistentPane from '../components/PersistentPane';
 import TopBar from '../components/TopBar';
 
@@ -10,7 +10,6 @@ export default function Leaderboard() {
   const [session] = useState(getActiveSession());
   const [tab, setTab] = useState('game');
 
-  if (!session) { navigate('/'); return null; }
   const teams = getLeaderboard(session);
   const teamsInOrder = getTeamsInOrder(session);
 
@@ -43,22 +42,22 @@ export default function Leaderboard() {
 
         {tab === 'game' && (
           <div className="flex flex-col gap-2">
-            {teams.map((t, i) =>
-              i === 0 ? (
+            {teams.map((t) =>
+              t.leading ? (
                 <div key={t.id} className="bg-card border-[3px] border-highlight rounded-xl p-[18px] flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-full bg-highlight text-dark flex items-center justify-center font-extrabold text-lg shrink-0">1</div>
+                  <div className="w-11 h-11 rounded-full bg-highlight text-dark flex items-center justify-center font-extrabold text-lg shrink-0">{t.rank}</div>
                   <div className="flex-1">
                     <p className="text-lg font-semibold">{t.name}</p>
-                    <p className="text-xs font-semibold tracking-wide text-highlight-ink">LEADING</p>
+                    <p className="text-xs font-semibold tracking-wide text-highlight-ink">{t.tied ? 'TIED FOR FIRST' : 'LEADING'}</p>
                   </div>
                   <p className="text-3xl font-extrabold">{t.total}</p>
                 </div>
               ) : (
                 <div key={t.id} className="bg-card border border-dark/10 rounded-xl p-3.5 flex items-center gap-3.5">
-                  <div className="w-8 text-center text-base font-extrabold text-muted">{i + 1}</div>
+                  <div className="w-8 text-center text-base font-extrabold text-muted">{t.rank}</div>
                   <div className="flex-1">
                     <p className="text-sm">{t.name}</p>
-                    {session.auditEntries.some((e) => e.type === 'deduction' && e.teamId === t.id) && (
+                    {hasDeduction(session, t.id) && (
                       <p className="text-xs text-alert-ink font-medium">Deduction applied</p>
                     )}
                   </div>
@@ -72,9 +71,7 @@ export default function Leaderboard() {
         {tab !== 'game' && (
           <div className="flex flex-col gap-3">
             {(tab === 'round' ? session.rounds : session.rounds.flatMap((r) => r.categories.map((c) => ({ ...c, roundName: r.name })))).map((group) => {
-              const groupTeams = [...session.teams]
-                .map((t) => ({ ...t, total: getTeamTotal(session, t.id, tab === 'round' ? { roundId: group.id } : { categoryId: group.id }) }))
-                .sort((a, b) => b.total - a.total);
+              const groupTeams = getLeaderboard(session, tab === 'round' ? { roundId: group.id } : { categoryId: group.id });
               return (
                 <div key={group.id} className="bg-card border border-dark/10 rounded-xl p-3.5">
                   <p className="text-xs font-semibold tracking-wide text-muted mb-2">

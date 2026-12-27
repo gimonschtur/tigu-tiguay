@@ -24,6 +24,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | FR-M35 | Must | A category with no name entered shall use the placeholder prefix "XX" for its questions' identifiers until a name is entered, at which point the prefix shall be recalculated per FR-M34. | ✅ |
 | FR-M36 | Must | Renaming a category shall regenerate the identifiers of all of its questions to match the new name's derived prefix (FR-M34), renumbered sequentially from 01. | ✅ |
 | FR-M37 | Must | If a category's derived prefix (FR-M34) is already in use by another category within the same session, the system shall attempt alternative two-letter prefixes drawn from the category's own name, in the following order, before falling back to an arbitrary unused prefix: (a) for a one-word name, other two-letter combinations of the first letter paired with each subsequent letter, in reading order; (b) for a multi-word name, initials of other word pairs, in reading order; (c) if no name-derived alternative is available, the first unused prefix in alphabetical order from AA through ZZ. | ✅ |
+| FR-M57 | Must | Symbols and emoji in a category name shall be left out of its question identifier prefix. | ✅ |
 | FR-M48 | Must | The session-creation flow's point-value fields (the default point value, each category's common default, and each individual question's point value) shall present buttons for values 1 through 5, matching the live scoring screen's threshold (FR-M40); values greater than 5 shall be set via a custom numeric input. | ✅ |
 | FR-M49 | Must | In the session-creation flow's point-value fields, selecting a value button shall clear and disable the custom input; selecting the same button again shall deselect it and re-enable the input. The button and the input shall never both be active at once. | ✅ |
 | UX-M23 | Must | The session-creation flow shall pre-populate sensible defaults to speed up setup: three teams; three rounds — Round 1 (Current Events, Science, Geography), Round 2 (Pop Culture, Math, History), Round 3 (Famous Movie Lines, Name that Song); five questions per category; and a default point value of 1. All defaults shall remain fully editable — addable, removable, and renameable — before the session starts. | ✅ |
@@ -45,6 +46,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | FR-M24 | Must | When no session is active on a device, the system shall present the user with a choice to either (a) create and start a new session, becoming the active score tracker, or (b) join an existing active session as a view-only viewer using a session identifier (FR-M19). | ✅ |
 | UX-M18 | Must | Upon opening the app with no active session in progress, the system shall display a landing screen with two options: "Start a session" (leading to the session-creation flow, UX-M11) and "Join a session" (leading to the session-join screen, UX-M17). | ✅ |
 | FR-M25 | Must | If a device previously acted as the active score tracker for a session that is still active, reopening the app on that device shall bypass the choice in FR-M24 and return the user directly to that session as the score tracker (see FR-M09). | ✅ |
+| FR-M58 | Must | The system shall not allow a running session to be replaced through the session-creation flow. Screens that need a session shall redirect to a usable screen when none exists, and an ended session shall open its final results. | ✅ |
 | UX-M19 | Must | If the device was already acting as the score tracker for an active session (FR-M25), the app shall skip the landing screen (UX-M18) on reopen and return directly to that session's home screen (UX-M02). | ✅ |
 | UX-M01 | Must | The system shall allow the score tracker to start a session for a trivia night. | ✅ |
 | FR-M14 | Must | The system shall allow the score tracker to end an active session, after which the system shall lock further edits to that session's scores. If past-session storage (FR-S02) is implemented, ended sessions shall be archived to it. | ✅ |
@@ -63,6 +65,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | UX-M03 | Must | The system shall provide access to the home screen from every other screen. | ✅ (in-session screens; not applicable to pre/post-session screens) |
 | UX-M04 | Must | Each screen shall include a navigation control that allows the score tracker to navigate directly to a specific round, category, or question. | ✅ |
 | FR-M28 | Must | The system shall allow the score tracker to rename any team at any point during an active session, not only during session creation. | ✅ |
+| FR-M56 | Must | The system shall allow the score tracker to add a team during an active session. The new team shall start at zero. | ✅ |
 | UX-M24 | Must | The system shall provide a "Manage teams" screen, accessible from the home screen via an edit control, allowing the score tracker to rename any team at any point during an active session (FR-M28). | ✅ |
 | UX-M07 | Must | The system shall display a persistent pane on all screens containing: (a) access to the home screen, (b) access to each round, category, and question, (c) a summary of each team's running total score, (d) access to the score deduction screen (UX-M09), and (e) access to the audit trail screen (UX-M21). | ✅ |
 | UX-C01 | Could | The system shall visually indicate which questions have already been scored versus which remain unanswered, from the navigation control. | ✅ |
@@ -102,6 +105,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | UX-M33 | Must | Arriving at the first question of a new category — via the normal Save-and-next progression, or via the Back control (UX-M34) — shall display a distinct banner naming the new category, clearly different in treatment from the ordinary question-to-question transition within the same category. Manually jumping to a question via the navigation control shall not trigger this banner. | ✅ |
 | UX-M34 | Must | The live scoring screen shall display a Back control that navigates to the previous question without committing any values staged for the current question. On the first question of the session, this control shall be hidden or disabled, since there is no previous question. | ✅ |
 | UX-M37 | Must | The live scoring screen shall show the all-teams control (FR-M51) as a full-width button directly above the team list. Off: outlined in the primary accent, labeled "Give +N to all teams." On: filled in the primary accent, labeled "+N given to all teams · Tap to undo" (UX-M30). After it is turned off (FR-M52), a brief message shall state how many teams were reverted and which teams kept hand-entered values, with an Undo action that restores the bulk values. | ✅ |
+| UX-M38 | Must | The live scoring screen shall ignore Save and Back taps in the first 0.6 seconds after a question opens, so a double tap cannot skip a question. | ✅ |
 
 ---
 
@@ -111,6 +115,8 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 |---|---|---|---|
 | FR-M13 | Must | The system shall allow the score tracker to deduct points from a team's score to account for rule violations or penalties. | ✅ |
 | FR-M22 | Must | The system shall not allow a team's cumulative total score to go below zero; any deduction that would reduce the total below zero shall cap the total at zero. | ✅ |
+| FR-M54 | Must | A deduction shall be capped at the team's current total when it is recorded, so points earned afterwards count in full. A team at zero cannot be deducted. | ✅ |
+| FR-M55 | Must | The system shall allow the score tracker to undo a deduction from the audit trail. The original entry shall stay, and a matching entry shall return the points. | ✅ |
 | UX-M09 | Must | The system shall provide a score deduction screen allowing the score tracker to deduct points from a team's score to account for rule violations or penalties. This screen shall be accessible from both the home screen and the persistent pane. | ✅ |
 | UX-M08 | Must | The system shall allow the score tracker to update the score of a previously answered question. | ✅ |
 | UX-M16 | Must | The system shall display a single confirmation prompt before overwriting an already-scored question's recorded scores, triggered only when at least one team's staged value actually differs from its existing recorded value — not merely because the question's status is "scored." A team being scored for the first time within an already-touched question does not trigger it. This is one prompt for the question as a whole, not one per team. | ✅ |
@@ -157,6 +163,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | ID | Priority | Requirement | Status |
 |---|---|---|---|
 | FR-S01 | Should | The system shall display a leaderboard showing the running total score of all teams, ranked in order. | ✅ |
+| FR-M53 | Must | Teams with equal totals shall share a rank (1, 1, 3). Every team on the top score shall be marked as tied for first, and no team shall be marked as leading while all totals are zero. | ✅ |
 | FR-M43 | Must | The leaderboard screen shall provide a control to enter Display mode, opening it directly to whichever view (game, round, or category) was currently selected on the leaderboard screen at the time. | ✅ |
 | FR-M44 | Must | Within Display mode's per-round and per-category views, the top-ranked team within each group shall receive the same gold-highlight visual treatment used for the overall leader in the whole-game view, applied per group rather than reserved for a single overall leader. | ✅ |
 | UX-M31 | Must | The leaderboard screen shall include a control to open Display mode, which shall show the same view (game, round, or category) currently selected on the leaderboard — not default back to the whole-game view. | ✅ |
@@ -187,7 +194,7 @@ precedence over **NFR-M01** (near real-time multi-device output).
 
 | Status | Count |
 |---|---|
-| ✅ Implemented | 95 |
+| ✅ Implemented | 102 |
 | ⚠️ Partially implemented | 5 |
 | ❌ Not implemented | 4 |
 
@@ -197,7 +204,13 @@ FR-M39, NFR-M01, and NFR-M04 being partial or blocked, since each needs a
 real second device), or not built yet by scope choice (FR-C01 export,
 FR-C03 question-by-question tally).
 
-**Most recent pass: scoring-screen update.** The 0 button is gone from
+**Most recent pass: live-event readiness review (Dec 2026).** Fixed score
+loss through the Back button (FR-M58), skipped questions on a double tap
+(UX-M38), false winners on a tie (FR-M53), hidden negative balances
+(FR-M54), and blank scoring screens for some category names (FR-M57). Added
+undo for deductions (FR-M55) and late teams (FR-M56).
+
+**Earlier pass: scoring-screen update.** The 0 button is gone from
 both scoring variants (FR-M40/M41, UX-M28/M29 reworded), and a new
 all-teams toggle stages the default for every team and undoes cleanly,
 keeping hand edits (FR-M51, FR-M52, UX-M37). The same pass brought the

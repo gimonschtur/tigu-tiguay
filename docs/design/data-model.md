@@ -52,7 +52,7 @@ erDiagram
         string roundId
         string categoryId
         number pointValue "negative for deductions"
-        string type "score | correction | deduction"
+        string type "score | correction | deduction | deduction-undo"
         string reason "deductions only"
     }
 ```
@@ -80,6 +80,7 @@ half-saved question.
 | `score` | A team's first saved value for a question | set | 1–100 |
 | `correction` | A saved value replaces an earlier one | set | 0–100 (0 only per FR-M50) |
 | `deduction` | A penalty from the Deduct screen | `null` | −1 to −100 |
+| `deduction-undo` | A deduction is reversed from the Audit trail (`undoes` holds its entry ID) | `null` | 1 to 100 |
 
 Entries are never edited or deleted, so the audit trail is the full history
 (FR-M12).
@@ -91,7 +92,7 @@ Entries are never edited or deleted, so the audit trail is the full history
 ```mermaid
 flowchart TB
     start(["Team's audit entries<br/>filtered by round / category if given"]) --> split{"Has questionId?"}
-    split -->|yes| latest["Keep only the latest entry<br/>per question (timestamp, ties → later)"]
+    split -->|yes| latest["Keep only the latest entry<br/>per question (last one added)"]
     split -->|"no (deduction)"| ded["Add to deduction sum"]
     latest --> sum["Sum the kept entries"]
     sum --> total["score sum + deduction sum"]
@@ -100,7 +101,8 @@ flowchart TB
 ```
 
 A correction therefore **replaces** the earlier score rather than adding to
-it, and deductions stack.
+it, and deductions stack. `applyDeduction` caps each deduction at the team's
+total when it is recorded (FR-M54).
 
 ## Question lifecycle
 
@@ -120,7 +122,7 @@ nothing staged still marks it scored.
 ```mermaid
 stateDiagram-v2
     [*] --> active: createSession
-    active --> active: scores, deductions, renames
+    active --> active: scores, deductions, renames, late teams
     active --> ended: endSession (archived to past sessions)
     ended --> [*]: clearActiveSession (after final results)
 ```

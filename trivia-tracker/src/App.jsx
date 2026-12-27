@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { isReturningEditor } from './lib/repository';
+import { getActiveSession, isReturningEditor } from './lib/repository';
 import Landing from './pages/Landing';
 import SessionCreate from './pages/SessionCreate';
 import Home from './pages/Home';
@@ -18,22 +18,38 @@ function Entry() {
   return isReturningEditor() ? <Navigate to="/home" replace /> : <Landing />;
 }
 
+// Every screen that needs a session goes through here, so a stale link or the
+// phone's back button lands on a usable screen instead of a blank page.
+// `live` screens can change scores, so an ended session shows its results.
+function WithSession({ live = false, children }) {
+  const session = getActiveSession();
+  if (!session) return <Navigate to="/" replace />;
+  if (live && session.status !== 'active') return <Navigate to="/leaderboard-final" replace />;
+  return children;
+}
+
+// A running session must never be replaced by going back into setup.
+function CreateGuard() {
+  return isReturningEditor() ? <Navigate to="/home" replace /> : <SessionCreate />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Entry />} />
-        <Route path="/create" element={<SessionCreate />} />
+        <Route path="/create" element={<CreateGuard />} />
         <Route path="/join" element={<Join />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/manage-teams" element={<ManageTeams />} />
+        <Route path="/home" element={<WithSession live><Home /></WithSession>} />
+        <Route path="/manage-teams" element={<WithSession live><ManageTeams /></WithSession>} />
         <Route path="/display" element={<DisplayMode />} />
-        <Route path="/score/:questionId" element={<LiveScoring />} />
-        <Route path="/deduct" element={<Deduction />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/audit" element={<AuditTrail />} />
-        <Route path="/leaderboard-final" element={<FinalResults />} />
+        <Route path="/score/:questionId" element={<WithSession live><LiveScoring /></WithSession>} />
+        <Route path="/deduct" element={<WithSession live><Deduction /></WithSession>} />
+        <Route path="/leaderboard" element={<WithSession><Leaderboard /></WithSession>} />
+        <Route path="/audit" element={<WithSession><AuditTrail /></WithSession>} />
+        <Route path="/leaderboard-final" element={<WithSession><FinalResults /></WithSession>} />
         <Route path="/past-sessions" element={<PastSessions />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

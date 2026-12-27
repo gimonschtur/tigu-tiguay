@@ -14,8 +14,10 @@ export function makeCategoryQuestionId(prefix, indexInCategory) {
 }
 
 // FR-M34: split on whitespace AND hyphens (hyphens count as word breaks).
+// FR-M57: symbols and emoji are dropped. The prefix becomes part of the
+// scoring screen's address, where "/", "#" or "?" would open a blank page.
 function splitWords(name) {
-  return (name || '').trim().split(/[\s-]+/).filter(Boolean);
+  return (name || '').split(/[\s-]+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
 }
 
 // FR-M34: the "primary" (first-choice) prefix for a category name.

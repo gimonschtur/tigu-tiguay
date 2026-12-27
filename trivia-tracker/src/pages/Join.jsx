@@ -19,7 +19,7 @@ export default function Join() {
       navigate(mode === 'display' ? '/display' : '/leaderboard');
       return;
     }
-    alert('Live multi-device join requires a cloud backend — see the high-level design doc, section 7. Entering this device\u2019s own session code still works.');
+    alert('That code isn\u2019t for a session on this device. Other phones can\u2019t join yet \u2014 use the scorekeeper\u2019s device to show scores.');
   }
 
   return (
@@ -32,7 +32,7 @@ export default function Join() {
 
       <div className="flex-1 p-6 flex flex-col gap-6 max-w-sm mx-auto w-full">
         <p className="text-sm text-muted leading-relaxed">
-          Enter the code shown on the score tracker's home screen, or scan the QR code.
+          Enter the code shown on this device’s home screen. Other phones can’t join yet.
         </p>
 
         <div className="flex flex-col gap-2.5">

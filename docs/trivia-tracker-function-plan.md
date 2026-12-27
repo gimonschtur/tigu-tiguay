@@ -58,6 +58,12 @@
 | FR-M50 | If a team already has a recorded score for a question, staging a value of zero for that team and saving the question shall write a correction entry with a point value of zero, reducing that team's recorded score for the question to zero. This is the sole exception to FR-M20's rule that zero is never written as a recorded score — it does not apply to a team with no existing recorded score for the question (see FR-M32, which continues to govern that case). | ✅ `saveQuestionScores()` |
 | FR-M51 | The live scoring screen shall provide a single all-teams control that, in one action, stages the question's default point value for every team. | ✅ `LiveScoring.jsx` `toggleBulk()` |
 | FR-M52 | Activating the all-teams control again (FR-M51) shall remove the points it added: every team still holding the value staged by that control shall revert to the value it held before the control was activated (zero on a fresh question). A team whose value was changed by hand after the control was activated shall keep that value. Like every other scoring control, this shall stage values only (FR-M29). | ✅ `LiveScoring.jsx` `toggleBulk()` |
+| FR-M53 | Teams with equal totals shall share a rank (1, 1, 3). Every team on the top score shall be marked as tied for first, and no team shall be marked as leading while all totals are zero. | ✅ `getLeaderboard()` |
+| FR-M54 | A deduction shall be capped at the team's current total when it is recorded, so points earned afterwards count in full. A team at zero cannot be deducted. | ✅ `applyDeduction()` |
+| FR-M55 | The system shall allow the score tracker to undo a deduction from the audit trail. The original entry shall stay, and a matching entry shall return the points. | ✅ `undoDeduction()`, `AuditTrail.jsx` |
+| FR-M56 | The system shall allow the score tracker to add a team during an active session. The new team shall start at zero. | ✅ `ManageTeams.jsx`, `addTeam()` |
+| FR-M57 | Symbols and emoji in a category name shall be left out of its question identifier prefix. | ✅ `id.js` `splitWords()` |
+| FR-M58 | The system shall not allow a running session to be replaced through the session-creation flow. Screens that need a session shall redirect to a usable screen when none exists, and an ended session shall open its final results. | ✅ `App.jsx` `CreateGuard`, `WithSession` |
 
 ## Should Have (S)
 
