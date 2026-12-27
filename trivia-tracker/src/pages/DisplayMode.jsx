@@ -56,9 +56,9 @@ export default function DisplayMode() {
           {teams.map((t) => (
             <div
               key={t.id}
-              className={`flex items-center justify-between gap-4 rounded-2xl ${many ? 'px-6 py-3' : 'px-8 py-6'} ${t.leading ? 'bg-highlight text-dark' : 'bg-white/10'}`}
+              className={`flex items-center justify-between gap-4 rounded-2xl ${many ? 'px-6 py-3' : 'px-5 py-5 lg:px-8 lg:py-6'} ${t.leading ? 'bg-highlight text-dark' : 'bg-white/10'}`}
             >
-              <span className={`${many ? 'text-2xl' : 'text-3xl'} font-semibold truncate`}>{t.rank}. {t.name}</span>
+              <span className={`${many ? 'text-2xl' : 'text-2xl lg:text-3xl'} font-semibold min-w-0 break-words`}>{t.rank}. {t.name}</span>
               <span className={`${many ? 'text-3xl' : 'text-5xl'} font-extrabold`}>{t.total}</span>
             </div>
           ))}
@@ -77,7 +77,7 @@ export default function DisplayMode() {
                     key={t.id}
                     className={`flex items-center justify-between rounded-xl px-6 py-4 ${t.leading ? 'bg-highlight text-dark' : 'bg-white/10'}`}
                   >
-                    <span className="text-xl font-semibold">{t.rank}. {t.name}</span>
+                    <span className="text-xl font-semibold min-w-0 break-words">{t.rank}. {t.name}</span>
                     <span className="text-4xl font-extrabold">{t.total}</span>
                   </div>
                 ))}

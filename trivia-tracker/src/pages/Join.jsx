@@ -69,17 +69,6 @@ export default function Join() {
         <button onClick={handleJoin} className="bg-primary text-cream font-semibold py-3.5 rounded-xl">
           Join
         </button>
-
-        <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-dark/15" />
-          <span className="text-xs text-muted">or</span>
-          <div className="flex-1 h-px bg-dark/15" />
-        </div>
-
-        <div className="bg-card border border-dark/10 rounded-xl p-6 flex flex-col items-center gap-3.5">
-          <div className="w-36 h-36 rounded-lg bg-[repeating-linear-gradient(45deg,theme(colors.muted)_0_6px,theme(colors.cream)_6px_12px)]" />
-          <button className="border border-dark/30 rounded-lg px-5 py-3 text-sm font-semibold">Scan QR code</button>
-        </div>
       </div>
     </div>
   );

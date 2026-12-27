@@ -106,6 +106,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | UX-M34 | Must | The live scoring screen shall display a Back control that navigates to the previous question without committing any values staged for the current question. On the first question of the session, this control shall be hidden or disabled, since there is no previous question. | ✅ |
 | UX-M37 | Must | The live scoring screen shall show the all-teams control (FR-M51) as a full-width button directly above the team list. Off: outlined in the primary accent, labeled "Give +N to all teams." On: filled in the primary accent, labeled "+N given to all teams · Tap to undo" (UX-M30). After it is turned off (FR-M52), a brief message shall state how many teams were reverted and which teams kept hand-entered values, with an Undo action that restores the bulk values. | ✅ |
 | UX-M38 | Must | The live scoring screen shall ignore Save and Back taps in the first 0.6 seconds after a question opens, so a double tap cannot skip a question. | ✅ |
+| UX-M39 | Must | The app shall open every screen scrolled to the top, so each question's number and the new-category banner (UX-M33) are visible after Save. | ✅ |
 
 ---
 
@@ -137,6 +138,7 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 | FR-M39 | Must | Display mode shall be accessible via the same session identifier used for view-only joining (FR-M19), selected as a mode at join time rather than requiring a separate identifier. | ⚠️ Mode selector built in `Join.jsx`; inherits FR-M19's same-device-only limitation |
 | FR-M42 | Must | Display mode shall support three views matching the leaderboard's own breakdown: the entire game, per-round totals, and per-category totals. | ✅ |
 | UX-M25 | Must | Display mode (FR-M38) shall show team names and scores at a size legible from across a room, in a dark, high-contrast theme distinct from the rest of the app, with no touch targets or interactive controls of any kind, auto-refreshing as new scores are saved (FR-M11). It shall support three views matching the leaderboard's breakdown: whole game, per round, and per category (FR-M42). Within the per-round and per-category views, each group's top-ranked team shall use the same gold-highlight treatment as the overall leader (FR-M44), at a smaller size than the whole-game view since those views list more rows. | ✅ |
+| UX-M40 | Must | Display mode shall wrap long team names instead of cutting them off. | ✅ |
 | UX-M26 | Must | The join screen shall let the connecting device choose "Viewer" or "Display" after entering a session code, determining which layout it receives (FR-M39). | ✅ |
 | FR-M23 | Must | Given the multi-device requirement (NFR-M01), the session's authoritative data shall be stored in a free-tier cloud database accessible to all connected devices. Local device storage shall serve only as a temporary cache/buffer to preserve unsaved entries during connectivity loss, and shall sync to the cloud database once connectivity is restored — it shall not be the sole store of record. | ❌ Not implemented |
 | NFR-M01 | Must | The system shall be accessible via both mobile and web platforms concurrently, with score updates entered on one device reflected in near real-time on any other device or platform accessing the same active event. | ❌ Not implemented |
@@ -194,7 +196,7 @@ precedence over **NFR-M01** (near real-time multi-device output).
 
 | Status | Count |
 |---|---|
-| ✅ Implemented | 102 |
+| ✅ Implemented | 104 |
 | ⚠️ Partially implemented | 5 |
 | ❌ Not implemented | 4 |
 
@@ -208,7 +210,9 @@ FR-C03 question-by-question tally).
 loss through the Back button (FR-M58), skipped questions on a double tap
 (UX-M38), false winners on a tie (FR-M53), hidden negative balances
 (FR-M54), and blank scoring screens for some category names (FR-M57). Added
-undo for deductions (FR-M55) and late teams (FR-M56).
+undo for deductions (FR-M55) and late teams (FR-M56). A follow-up opens every
+screen at the top (UX-M39), wraps long names in Display mode (UX-M40), and
+removes the placeholder QR box from the Join screen.
 
 **Earlier pass: scoring-screen update.** The 0 button is gone from
 both scoring variants (FR-M40/M41, UX-M28/M29 reworded), and a new

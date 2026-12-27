@@ -44,6 +44,8 @@
 | UX-M36 | In the session-creation flow's point-value fields, the value button and the custom input shall be mutually exclusive: selecting a button clears and disables the input; selecting the already-active button again deselects it and re-enables the input; typing into the input (once enabled) stages that value directly. | ✅ `SessionCreate.jsx` |
 | UX-M37 | The live scoring screen shall show the all-teams control (FR-M51) as a full-width button directly above the team list. Off: outlined in the primary accent, labeled "Give +N to all teams." On: filled in the primary accent, labeled "+N given to all teams · Tap to undo" (UX-M30). After it is turned off (FR-M52), a brief message shall state how many teams were reverted and which teams kept hand-entered values, with an Undo action that restores the bulk values. | ✅ `LiveScoring.jsx` |
 | UX-M38 | The live scoring screen shall ignore Save and Back taps in the first 0.6 seconds after a question opens, so a double tap cannot skip a question. | ✅ `LiveScoring.jsx` |
+| UX-M39 | The app shall open every screen scrolled to the top, so each question's number and the new-category banner (UX-M33) are visible after Save. | ✅ `App.jsx` `ScrollToTop` |
+| UX-M40 | Display mode shall wrap long team names instead of cutting them off. | ✅ `DisplayMode.jsx` |
 
 ## Should Have (S)
 

@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { getActiveSession, isReturningEditor } from './lib/repository';
 import Landing from './pages/Landing';
 import SessionCreate from './pages/SessionCreate';
@@ -16,6 +17,14 @@ import PastSessions from './pages/PastSessions';
 function Entry() {
   // FR-M24/M25 — skip the landing choice for a returning editor with an active session.
   return isReturningEditor() ? <Navigate to="/home" replace /> : <Landing />;
+}
+
+// Every screen opens at the top (UX-M39). Without this, Save leaves the next
+// question scrolled down, hiding its number and the new-category banner.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
 }
 
 // Every screen that needs a session goes through here, so a stale link or the
@@ -36,6 +45,7 @@ function CreateGuard() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Entry />} />
         <Route path="/create" element={<CreateGuard />} />
