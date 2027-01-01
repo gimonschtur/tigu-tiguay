@@ -16,8 +16,8 @@ flowchart TB
     landing -->|"Past sessions"| past["/past-sessions"]
 
     create -->|"Start session"| home["/home<br/>Home"]
-    join -->|"Viewer"| board
-    join -->|"Display"| display
+    join -->|"this device's code"| board
+    join -->|"another device's code"| watch["/watch/:code<br/>or /watch/:code/display"]
 
     home -->|"category row"| score["/score/:questionId<br/>Live scoring"]
     home --> board["/leaderboard"]
@@ -55,6 +55,8 @@ The top bar on inner screens also always links back to Home (UX-M03).
 | `/` | Landing (or redirect to Home) | — | App open |
 | `/create` | Session creation, 3 steps | — | Landing |
 | `/join` | Join as Viewer or Display | — | Landing |
+| `/watch/:code` | Another device's leaderboard, view-only | — | Join |
+| `/watch/:code/display` | Another device's scores, large screen | — | Join, Watch |
 | `/past-sessions` | Ended sessions | — | Landing |
 | `/home` | Home | ✔ | Setup, top bar, pane |
 | `/score/:questionId` | Live scoring | ✔ | Home, Navigate sheet, Save/Back |

@@ -7,8 +7,8 @@ the requirement docs' review notes hold the full history.
 |---|---|---|---|
 | D1 | **Stage scores, commit on Save** (replaced commit-per-tap) | A half-entered question never reaches the leaderboard or audit trail | Staged values live in `LiveScoring` state; `saveQuestionScores` is the only score writer (FR-M29, FR-M33) |
 | D2 | **Totals are derived, never stored** | Corrections must replace, not add; history must stay complete | `getTeamTotal` uses the latest entry per question plus deductions, floored at 0 |
-| D3 | **localStorage now, cloud DB later behind one module** | Ship fast at zero cost; keep the backend swap small | All storage access in `repository.js` (NFR-M07, FR-M23 pending) |
-| D4 | **Polling, not real-time sync** | Lowest implementation cost | Display mode polls every 2 s; the planned backend uses the same pattern |
+| D3 | **Save on the phone first, then upload** | Scoring must survive bad venue Wi-Fi | `repository.js` writes `localStorage`; `cloudSync.js` uploads in the background (FR-M23, NFR-S02) |
+| D4 | **Polling, not real-time sync** | Lowest implementation cost | Display mode polls every 2 s; viewers poll the cloud every 2.5 s and download only changes |
 | D5 | **Editor is mobile-only; big screens get Display mode** | Desktop scoring was slower than a spreadsheet at a real event | No desktop editor layout; `DisplayMode.jsx` is read-only and dark (NFR-M05, FR-M38) |
 | D6 | **Input variant by point value, threshold 5** | Tapping is faster than typing for small values | `TAP_ROW_MAX = 5`; setup uses the same `POINT_BUTTON_MAX = 5` (FR-M40, FR-M48) |
 | D7 | **No 0 button; blank means 0** | Fewer targets; clearing is a tap on the selected value | Tap row is 1..N; Full marks toggles off (FR-M30, FR-M40, FR-M41) |

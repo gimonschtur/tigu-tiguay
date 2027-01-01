@@ -1,8 +1,8 @@
 # Architecture
 
-The score tracker is a static single-page app. Netlify serves the built
-files; everything else, including all data, runs and lives in the browser of
-the device that uses it.
+The score tracker is a static single-page app served by Netlify. The scoring
+phone keeps the session in its own browser and uploads a copy to a free-tier
+cloud database, where viewers and displays read it.
 
 ## System context
 
@@ -19,21 +19,20 @@ flowchart TB
     end
 
     netlify["Netlify CDN<br/>static files"]
-    cloud[("Free-tier cloud DB<br/>FR-M23 — not built")]
+    cloud[("Free-tier cloud DB<br/>live sessions")]
 
     tracker -->|"enters scores"| app
     app <-->|"read / write JSON"| ls
     sw -.->|"serves cached files offline"| app
     netlify -->|"HTML, JS, CSS, icons"| app
     display -->|"same device, second tab"| app
-    viewer -.->|"needs cloud DB"| cloud
-    app -.->|"planned sync"| cloud
+    app -->|"uploads after each save"| cloud
+    viewer -->|"polls every 2.5 s"| cloud
+    otherdisplay["Display<br/>(another device)"] -->|"polls every 2.5 s"| cloud
 ```
 
-Solid lines work today. Dashed lines need the cloud database (FR-M23):
-until then, a viewer or display only works when it runs on **the same
-device** as the score tracker, for example a second browser tab on a laptop
-connected to a projector.
+A display in a second tab on the scoring device reads `localStorage`, so it
+works with no internet. Displays and viewers on other devices need it.
 
 ## Layers
 
@@ -49,15 +48,22 @@ flowchart TB
     end
     subgraph domain["Data layer — src/lib"]
         repo["repository.js<br/>sessions, scores, totals, audit"]
+        sync["cloudSync.js<br/>background upload"]
+        view["viewer.js<br/>polling, read-only"]
+        cloudjs["cloud.js<br/>database calls"]
         ids["id.js<br/>IDs, join codes, question prefixes"]
     end
     subgraph storage["Storage — browser"]
-        ls[("localStorage<br/>3 keys")]
+        ls[("localStorage<br/>5 keys")]
     end
 
     pages --> shared
     pages --> repo
     pages -->|"SessionCreate only"| ids
+    sync --> repo
+    sync --> cloudjs
+    view --> cloudjs
+    pages -->|"Watch only"| view
     repo --> ids
     repo --> ls
 ```
@@ -66,10 +72,10 @@ flowchart TB
 |---|---|---|
 | UI | Render screens, hold **staged** (unsaved) input in component state, navigate | No direct storage access; derive totals through the repository |
 | Data | Create and end sessions, commit scores, compute totals, filter the audit trail | Pure functions over a session object, plus `load`/`save` helpers |
-| Storage | Persist JSON | Three keys; see [Data model](data-model.md#storage-keys) |
+| Storage | Persist JSON | Five keys; see [Data model](data-model.md#storage-keys) |
 
-The repository's function signatures are the seam for the planned backend:
-swapping its internals for a cloud database leaves the UI unchanged.
+Scoring screens never wait for the cloud. They save through the repository,
+which then tells `cloudSync.js` that there is something to upload.
 
 ## Runtime view
 
@@ -105,27 +111,33 @@ Both sites build from the same repository with separate base directories,
 so code and docs ship from one commit. See
 [Build, test, and deploy](build-test-deploy.md).
 
-## Planned backend (FR-M23)
-
-The chosen sync approach is lightweight polling against a free-tier cloud
-database (design option C). Only the repository internals change.
+## Cloud sync (FR-M23)
 
 ```mermaid
 sequenceDiagram
-    participant E as Editor device
+    participant E as Scoring phone
     participant C as Cloud DB
     participant V as Viewer / Display
-    E->>E: Stage scores locally
-    E->>C: saveQuestionScores (one batch on Save)
-    Note over E: Local cache first, outbox drains on reconnect
-    loop every few seconds
-        V->>C: getSession(joinCode)
-        C-->>V: session snapshot
+    E->>E: save to localStorage, revision + 1
+    E->>C: push_session(code, token, revision, session)
+    Note over E: No internet: retry every 5 s and when back online
+    loop every 2.5 seconds
+        V->>C: fetch_session(code, known revision)
+        C-->>V: unchanged, or the new session
     end
 ```
 
-Requirements still blocked on this work: FR-M10, FR-M19, FR-M23, FR-M39,
-UX-M17, NFR-M01, and NFR-M04.
+- **Whole session per upload.** One upload catches up after a lost
+  connection, and repeating an upload is harmless.
+- **One writer.** The phone creates a secret token per session. The database
+  stores only its hash and refuses uploads without it (FR-M10).
+- **No stale overwrites.** An upload with an older revision is ignored
+  (NFR-M04).
+- **No direct table access.** The public key can call only the two functions
+  in `supabase/migrations/`. Anyone with the join code can read the scores.
+- **Limits.** 1 MB per session and 100 new sessions a day, to contain abuse.
+- **Pausing.** The free tier pauses a database after about a week of low
+  use. Open it a few days before an event and resume it if needed.
 
 ## Quality attributes
 
@@ -133,6 +145,6 @@ UX-M17, NFR-M01, and NFR-M04.
 |---|---|
 | No data loss on refresh or restart (NFR-M03) | Every commit writes the whole session to `localStorage` immediately |
 | Fast entry under time pressure (UX-M27) | Large tap targets, one screen per question, all-teams button |
-| Works with poor venue Wi-Fi (NFR-S02) | Service worker caches the app; no network calls at runtime |
+| Works with poor venue Wi-Fi (NFR-S02) | Service worker caches the app; scores save on the phone and upload later |
 | Correct totals after edits (FR-M11) | Totals derive from the audit trail; the latest entry per question wins |
 | Low cost and effort (NFR-M07) | Static hosting, no server, free tiers only |

@@ -6,7 +6,7 @@ understand or change the source. Every diagram reflects the code in
 
 | Page | Covers |
 |---|---|
-| [Architecture](architecture.md) | System context, layers, deployment, and the planned cloud backend |
+| [Architecture](architecture.md) | System context, layers, deployment, and cloud sync |
 | [Tech stack](tech-stack.md) | Libraries and tools, versions, and what each one does |
 | [Source code and components](source-code.md) | Folder layout, module dependencies, and every file's job |
 | [Data model](data-model.md) | Session structure, audit entries, totals, and question IDs |

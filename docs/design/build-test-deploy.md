@@ -9,6 +9,7 @@ Run from `trivia-tracker/` with Node 20 or newer.
 | `npm ci` | Install exact dependency versions from `package-lock.json` |
 | `npm run dev` | Dev server with hot reload at `http://localhost:5173` |
 | `node tests/repository.test.mjs` | Data-layer tests (no browser needed) |
+| `node tests/cloudSync.test.mjs` | Upload tests with a fake cloud |
 | `npm run lint` | oxlint |
 | `npm run build` | Production bundle into `dist/` |
 | `npm run preview` | Serve `dist/` locally to check the build |
@@ -38,6 +39,10 @@ Docs, from `docs-site/`:
 | 19 | Tied ranks (FR-M53) |
 | 20–22 | Late teams, clock changes, safe question IDs (FR-M11, FR-M56, FR-M57) |
 
+`tests/cloudSync.test.mjs` covers uploads, lost connections, saves during an
+upload, sessions ended offline, and join codes already in use (FR-M23,
+NFR-S02).
+
 UI behavior (staging, the all-teams toggle, banners) has no automated tests
 yet; it is checked by hand or with a Playwright script at phone size
 (390 × 844).
@@ -60,6 +65,11 @@ flowchart LR
 ```
 
 File names carry a content hash, so browsers never mix old and new code.
+
+## Cloud database
+
+Tables and functions live in `supabase/migrations/`. Set `VITE_CLOUD_URL` and
+`VITE_CLOUD_KEY` at build time to point a build at a different database.
 
 ## Netlify sites
 

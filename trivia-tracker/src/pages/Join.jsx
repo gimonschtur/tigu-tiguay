@@ -1,25 +1,43 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getActiveSession } from '../lib/repository';
+import { fetchSession } from '../lib/cloud';
 
-// UX-M26: choose Viewer or Display before joining, determining which
-// layout the connecting device gets (FR-M39). Actual cross-device
-// connection still requires a real backend (FR-M23, not yet built) — but
-// if the entered code matches THIS device's own active session, joining
-// genuinely works (e.g. a second browser tab on the same laptop feeding a
-// projector), rather than being a pure stub either way.
+// UX-M26: choose Viewer or Display before joining, determining which layout
+// the connecting device gets (FR-M39). This device's own session opens from
+// local storage, so it works offline; any other code is looked up in the
+// cloud (FR-M19, FR-M23).
 export default function Join() {
   const navigate = useNavigate();
   const [code, setCode] = useState('');
   const [mode, setMode] = useState('viewer');
 
-  function handleJoin() {
-    const active = getActiveSession();
-    if (active && active.joinCode === code.trim().toUpperCase()) {
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function handleJoin(e) {
+    e.preventDefault();
+    if (getActiveSession()?.joinCode === code) {
       navigate(mode === 'display' ? '/display' : '/leaderboard');
       return;
     }
-    alert('That code isn\u2019t for a session on this device. Other phones can\u2019t join yet \u2014 use the scorekeeper\u2019s device to show scores.');
+    if (code.length < 6) {
+      setError('Enter all six characters of the code.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    try {
+      const result = await fetchSession(code);
+      if (result.status === 'ok') {
+        navigate(mode === 'display' ? `/watch/${code}/display` : `/watch/${code}`);
+        return;
+      }
+      setError('No session has that code. Check it with the scorekeeper.');
+    } catch {
+      setError('Can’t connect. Check your internet and try again.');
+    }
+    setBusy(false);
   }
 
   return (
@@ -30,9 +48,9 @@ export default function Join() {
         <span className="w-10" />
       </div>
 
-      <div className="flex-1 p-6 flex flex-col gap-6 max-w-sm mx-auto w-full">
+      <form onSubmit={handleJoin} className="flex-1 p-6 flex flex-col gap-6 max-w-sm mx-auto w-full">
         <p className="text-sm text-muted leading-relaxed">
-          Enter the code shown on this device’s home screen. Other phones can’t join yet.
+          Enter the code shown on the scorekeeper’s home screen.
         </p>
 
         <div className="flex flex-col gap-2.5">
@@ -41,6 +59,7 @@ export default function Join() {
             {[['viewer', 'Viewer'], ['display', 'Display']].map(([key, label]) => (
               <button
                 key={key}
+                type="button"
                 onClick={() => setMode(key)}
                 className={`flex-1 py-2.5 rounded-lg text-sm font-semibold ${mode === key ? 'bg-dark text-cream' : 'text-muted'}`}
               >
@@ -59,17 +78,21 @@ export default function Join() {
           <p className="text-xs font-semibold tracking-wide text-muted">SESSION CODE</p>
           <input
             value={code}
-            onChange={(e) => setCode(e.target.value.toUpperCase())}
+            onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
             placeholder="ABC123"
             maxLength={6}
+            aria-label="Session code"
+            autoComplete="off"
             className="bg-card border border-dark/25 rounded-xl px-4 py-4 text-center text-2xl font-extrabold tracking-widest"
           />
         </div>
 
-        <button onClick={handleJoin} className="bg-primary text-cream font-semibold py-3.5 rounded-xl">
-          Join
+        {error && <p role="alert" className="text-sm font-semibold text-alert-ink">{error}</p>}
+
+        <button type="submit" disabled={busy} className="bg-primary text-cream font-semibold py-3.5 rounded-xl disabled:opacity-60">
+          {busy ? 'Joining…' : 'Join'}
         </button>
-      </div>
+      </form>
     </div>
   );
 }

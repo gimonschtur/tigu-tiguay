@@ -17,8 +17,8 @@ second tab can show a live leaderboard.
 ## Quick facts
 
 - **Type:** React single-page app, installable as a PWA, hosted on Netlify.
-- **Storage:** the browser's local storage on the scoring device. There is no
-  server yet; multi-device sync waits on a free-tier cloud database (FR-M23).
+- **Storage:** the browser's local storage on the scoring device, uploaded to
+  a free-tier cloud database so other devices can view scores (FR-M23).
 - **Source:** [`trivia-tracker/`](https://github.com/gimonschtur/tigu-tiguay/tree/develop/trivia-tracker)
   in this repository. These docs live in [`docs/`](https://github.com/gimonschtur/tigu-tiguay/tree/develop/docs)
   and build with MkDocs from [`docs-site/`](https://github.com/gimonschtur/tigu-tiguay/tree/develop/docs-site).

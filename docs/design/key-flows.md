@@ -142,7 +142,8 @@ sequenceDiagram
 ```
 
 A display in a second tab on the scoring device sees each save within
-2 seconds. A display on another device needs the cloud database.
+2 seconds. A display on another device polls the
+cloud database every 2.5 seconds.
 
 ## Joining
 
@@ -151,11 +152,17 @@ sequenceDiagram
     participant U as Viewer / display device
     participant J as Join
     participant R as repo
+    participant C as Cloud DB
     U->>J: code + Viewer or Display
     J->>R: getActiveSession()
     alt code matches this device's session
         J-->>U: /leaderboard or /display
     else
-        J-->>U: alert: cross-device join needs the cloud backend
+        J->>C: fetch_session(code)
+        alt found
+            J-->>U: /watch/code or /watch/code/display
+        else not found or offline
+            J-->>U: message on the Join screen
+        end
     end
 ```

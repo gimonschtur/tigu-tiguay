@@ -22,7 +22,7 @@
 | UX-M14 | The leaderboard and the end-session flow shall handle questions that were never activated or answered without error, treating them as contributing zero points (FR-M18). | ✅ |
 | UX-M15 | The system shall provide a "Save and next question" control that commits all staged scores for the current question (FR-M29) and advances the score tracker to the next question in sequence. This is the sole means of advancing past a question. | ✅ *(supersedes the original auto-advance wording)* |
 | UX-M16 | The system shall display a single confirmation prompt before overwriting an already-scored question's recorded scores, triggered only when at least one team's staged value actually differs from its existing recorded value — not merely because the question's status is "scored." A team being scored for the first time within an already-touched question does not trigger it. This is one prompt for the question as a whole, not one per team. | ✅ Bottom sheet in `LiveScoring.jsx`, listing each changed team |
-| UX-M17 | The system shall provide a screen where a view-only device can enter or scan the session identifier (FR-M19) to connect to the active session as a viewer. | ⚠️ `Join.jsx` — works only for the session on the same device until FR-M23 |
+| UX-M17 | The system shall provide a screen where a view-only device can enter or scan the session identifier (FR-M19) to connect to the active session as a viewer. | ✅ `Join.jsx` |
 | UX-M18 | Upon opening the app with no active session in progress, the system shall display a landing screen with two options: "Start a session" (leading to the session-creation flow, UX-M11) and "Join a session" (leading to the session-join screen, UX-M17). | ✅ `Landing.jsx` |
 | UX-M19 | If the device was already acting as the score tracker for an active session (FR-M25), the app shall skip the landing screen (UX-M18) on reopen and return directly to that session's home screen (UX-M02). | ✅ `Entry` component in `App.jsx` |
 | UX-M20 | The home screen shall display the session identifier (join code or QR code, FR-M26) so the score tracker can share it with participants joining as view-only viewers. | ✅ `Home.jsx` |
@@ -46,6 +46,7 @@
 | UX-M38 | The live scoring screen shall ignore Save and Back taps in the first 0.6 seconds after a question opens, so a double tap cannot skip a question. | ✅ `LiveScoring.jsx` |
 | UX-M39 | The app shall open every screen scrolled to the top, so each question's number and the new-category banner (UX-M33) are visible after Save. | ✅ `App.jsx` `ScrollToTop` |
 | UX-M40 | Display mode shall wrap long team names instead of cutting them off. | ✅ `DisplayMode.jsx` |
+| UX-M41 | The home screen shall tell the score tracker whether the latest scores have been uploaded or are saved on the phone only. | ✅ `Home.jsx` |
 
 ## Should Have (S)
 
@@ -167,8 +168,5 @@ question (reached via the navigate sheet) does **not** trigger
 auto-advance, since jumping forward again after a deliberate correction
 would be surprising.
 
-**Two requirements are genuinely blocked on FR-M23** (the free-tier
-cloud database) rather than anything UI-related: UX-M17 (join screen)
-and the practical meaning of UX-M03/UX-M07 across multiple *actual*
-devices. The screens and UI states are built; the network layer behind
-them isn't yet.
+**The join screen (UX-M17) now works across devices.** It was blocked on
+the free-tier cloud database (FR-M23), which is now built.

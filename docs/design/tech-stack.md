@@ -38,7 +38,7 @@ flowchart TB
 
 | Feature | Used for |
 |---|---|
-| `localStorage` | The active session, past sessions, and the editor token |
+| `localStorage` | The active session, past sessions, editor and upload tokens, and the last viewed session |
 | Service worker + Cache Storage | Offline start and instant reloads |
 | Web App Manifest | Home-screen install, standalone window, theme colors |
 | `navigator.vibrate` | 60 ms buzz when a new category begins (where supported) |

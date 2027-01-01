@@ -10,6 +10,7 @@ import Leaderboard from './pages/Leaderboard';
 import AuditTrail from './pages/AuditTrail';
 import Join from './pages/Join';
 import ManageTeams from './pages/ManageTeams';
+import Watch from './pages/Watch';
 import DisplayMode from './pages/DisplayMode';
 import FinalResults from './pages/FinalResults';
 import PastSessions from './pages/PastSessions';
@@ -50,6 +51,8 @@ export default function App() {
         <Route path="/" element={<Entry />} />
         <Route path="/create" element={<CreateGuard />} />
         <Route path="/join" element={<Join />} />
+        <Route path="/watch/:code" element={<Watch />} />
+        <Route path="/watch/:code/display" element={<Watch display />} />
         <Route path="/home" element={<WithSession live><Home /></WithSession>} />
         <Route path="/manage-teams" element={<WithSession live><ManageTeams /></WithSession>} />
         <Route path="/display" element={<DisplayMode />} />

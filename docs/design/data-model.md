@@ -68,6 +68,8 @@ points back to them by ID.
 | `trivia_active_session` | The active (or just-ended) session | Every write function |
 | `trivia_past_sessions` | Array of ended sessions, newest first | `endSession()` |
 | `trivia_editor_token` | The token of the session this device created | `createSession()`; removed by `endSession()` |
+| `trivia_cloud_uploads` | Per session: secret upload token and last uploaded revision | `cloudSync.js` |
+| `trivia_viewed_session` | Last scores received from another device | `viewer.js` |
 
 Every write loads the session, changes it, and saves the **whole** object
 back. There are no partial writes, so a closed tab can never leave a

@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trophy, Pencil, MonitorPlay } from 'lucide-react';
 import { getActiveSession, getLeaderboard, getTeamsInOrder, getAllQuestionsFlat, endSession } from '../lib/repository';
+import { useSyncStatus } from '../lib/cloudSync';
 import PersistentPane from '../components/PersistentPane';
+
+// UX-M41: tells the scorekeeper whether other devices see the latest scores.
+const SYNC_TEXT = {
+  synced: 'Online. Other devices can join with this code.',
+  pending: 'Saved on this phone. Waiting to upload.',
+  blocked: 'Saved on this phone. Online sharing isn’t available.',
+};
 
 export default function Home() {
   const navigate = useNavigate();
   const [session] = useState(getActiveSession());
+  const syncStatus = useSyncStatus();
   const [showEndConfirm, setShowEndConfirm] = useState(false);
 
   const teamsRanked = getLeaderboard(session);
@@ -34,8 +43,8 @@ export default function Home() {
         <div className="bg-card border border-dark/10 rounded-xl p-3.5 flex items-center gap-3.5">
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted mb-0.5">JOIN CODE</p>
-            <p className="font-body text-2xl font-extrabold tracking-widest text-dark">{session.joinCode}</p>
-            <p className="text-xs text-muted mt-0.5">Works on this device only. Other phones can’t join yet.</p>
+            <p className="font-body text-2xl font-extrabold tracking-widest text-dark">{getActiveSession()?.joinCode}</p>
+            <p className="text-xs text-muted mt-0.5">{SYNC_TEXT[syncStatus]}</p>
           </div>
         </div>
 

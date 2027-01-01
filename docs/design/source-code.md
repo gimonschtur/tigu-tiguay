@@ -18,15 +18,19 @@ tigu-tiguay/
 │   │   ├── palette.json     ← brand colours (synced before each build)
 │   │   ├── lib/
 │   │   │   ├── repository.js← data layer (all storage access)
+│   │   │   ├── cloudSync.js ← background upload
+│   │   │   ├── viewer.js    ← read-only polling for viewers
+│   │   │   ├── cloud.js     ← cloud database calls
 │   │   │   └── id.js        ← IDs, join codes, question prefixes
-│   │   ├── components/      ← TopBar, PersistentPane, NavigateSheet, TigoaLogo
-│   │   └── pages/           ← one component per route (12 pages)
+│   │   ├── components/      ← TopBar, PersistentPane, NavigateSheet, LeaderboardView, DisplayBoard, TigoaLogo
+│   │   └── pages/           ← one component per route (13 pages)
 │   └── tests/
 │       └── repository.test.mjs ← Node tests for the data layer
 ├── dist/                    ← last production build (committed)
 ├── docs/                    ← this documentation (Markdown)
 ├── docs-site/               ← MkDocs config + Netlify settings for docs
 ├── mockups/                 ← original screen mockups (HTML)
+├── supabase/migrations/     ← cloud database tables and functions
 └── netlify.toml             ← Netlify settings for the app
 ```
 
@@ -50,6 +54,13 @@ flowchart LR
     Leaderboard & Deduction & AuditTrail & ManageTeams --> repo
     DisplayMode & FinalResults & PastSessions --> repo
     App --> repo
+    main --> sync["lib/cloudSync.js"]
+    App --> Watch --> viewer["lib/viewer.js"] --> cloud["lib/cloud.js"]
+    Home --> sync
+    Join --> cloud
+    sync --> cloud & repo
+    Leaderboard & Watch --> LV["LeaderboardView"]
+    DisplayMode & Watch --> DB["DisplayBoard"]
     SessionCreate --> id["lib/id.js"]
     repo --> id
     repo --> ls[("localStorage")]
@@ -62,6 +73,7 @@ flowchart LR
 | `Landing.jsx` | `/` | Start, join, or open past sessions | `getPastSessions` |
 | `SessionCreate.jsx` | `/create` | 3-step setup: basics, rounds/categories/questions, teams | `createSession` |
 | `Join.jsx` | `/join` | Enter a code, pick Viewer or Display | `getActiveSession` |
+| `Watch.jsx` | `/watch/:code`, `/watch/:code/display` | Read-only scores from another device | none; uses `useViewedSession` |
 | `Home.jsx` | `/home` | Join code, teams, rounds with progress, end session | `getActiveSession`, `getLeaderboard`, `getTeamsInOrder`, `getAllQuestionsFlat`, `endSession` |
 | `LiveScoring.jsx` | `/score/:questionId` | Stage and save one question's scores | `getActiveSession`, `getTeamsInOrder`, `getLatestQuestionEntry`, `getAllQuestionsFlat`, `saveQuestionScores` |
 | `Leaderboard.jsx` | `/leaderboard` | Ranked totals by game, round, or category; opens Display | `getActiveSession`, `getLeaderboard`, `getTeamsInOrder`, `hasDeduction` |
@@ -104,6 +116,7 @@ flowchart TB
 | `undoDeduction(entryId)` | ✔ | Reverse a deduction once |
 | `addTeam(name)` | ✔ | Add a late team at zero |
 | `renameTeam(teamId, name)` | ✔ | Rename at any time during an active session |
+| `replaceJoinCode(sessionId)` | ✔ | New code if another session already uses this one |
 | `endSession()` | ✔ | Lock the session, archive it to past sessions, drop the editor token |
 | `clearActiveSession()` | ✔ | Remove the active session after viewing final results |
 | `getPastSessions()` | | Archived sessions, newest first |

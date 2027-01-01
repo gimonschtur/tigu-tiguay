@@ -1,12 +1,9 @@
-// SessionRepository — local-storage backed implementation.
+// SessionRepository: the scorekeeper phone's copy of the session.
 //
-// NOTE: This implements the repository interface described in the high-level
-// design doc (trivia-tracker-high-level-design.md, section 4), but backs it
-// with localStorage instead of a free-tier cloud database. That means this
-// build works fully as a single-device app (matches Option A from the design
-// options doc). To get real multi-device sync (Option C), swap the internals
-// of this file for calls to Firebase/Supabase while keeping the same
-// function signatures — nothing else in the app needs to change.
+// Every change is written to localStorage first, so scoring never waits for
+// the internet. cloudSync.js then uploads the saved session in the background
+// (FR-M23). Viewers on other devices read the cloud copy through viewer.js
+// and never touch the keys below.
 
 const SESSION_KEY = 'trivia_active_session';
 const PAST_SESSIONS_KEY = 'trivia_past_sessions';
@@ -27,6 +24,19 @@ function save(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+// Each save raises the revision, so the cloud can tell newer from older.
+const saveListeners = new Set();
+export function onSessionSaved(fn) {
+  saveListeners.add(fn);
+  return () => saveListeners.delete(fn);
+}
+
+function saveSession(session) {
+  session.revision = (session.revision || 0) + 1;
+  save(SESSION_KEY, session);
+  saveListeners.forEach((fn) => fn());
+}
+
 export function createSession({ rounds, teams }) {
   const joinCode = makeJoinCode();
   const session = {
@@ -40,8 +50,8 @@ export function createSession({ rounds, teams }) {
     teams,
     auditEntries: [],
   };
-  save(SESSION_KEY, session);
   save(EDITOR_TOKEN_KEY, session.editorDeviceToken);
+  saveSession(session);
   return session;
 }
 
@@ -67,7 +77,7 @@ export function appendAuditEntry(entry) {
     ...entry,
   };
   session.auditEntries.push(fullEntry);
-  save(SESSION_KEY, session);
+  saveSession(session);
   return fullEntry;
 }
 
@@ -111,7 +121,7 @@ export function addTeam(name) {
   if (!session || session.status !== 'active' || !trimmed) return null;
   const team = { id: makeId('team'), name: trimmed };
   session.teams.push(team);
-  save(SESSION_KEY, session);
+  saveSession(session);
   return team;
 }
 
@@ -123,7 +133,7 @@ export function renameTeam(teamId, name) {
   const team = session.teams.find((t) => t.id === teamId);
   if (!team) return null;
   team.name = name;
-  save(SESSION_KEY, session);
+  saveSession(session);
   return session;
 }
 
@@ -185,8 +195,17 @@ export function saveQuestionScores(questionId, roundId, categoryId, stagedByTeam
     }
   }
 
-  save(SESSION_KEY, session);
+  saveSession(session);
   return getActiveSession();
+}
+
+// Used only if another event already holds this join code in the cloud.
+export function replaceJoinCode(sessionId) {
+  const session = getActiveSession();
+  if (!session || session.id !== sessionId) return null;
+  session.joinCode = makeJoinCode();
+  saveSession(session);
+  return session.joinCode;
 }
 
 export function endSession() {
@@ -194,7 +213,7 @@ export function endSession() {
   if (!session) return null;
   session.status = 'ended';
   session.endedAt = Date.now();
-  save(SESSION_KEY, session);
+  saveSession(session);
   const past = load(PAST_SESSIONS_KEY, []);
   past.unshift(session);
   save(PAST_SESSIONS_KEY, past);

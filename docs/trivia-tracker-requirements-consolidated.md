@@ -129,22 +129,23 @@ to `trivia-tracker-function-plan.md` and `trivia-tracker-ux-requirements.md`.
 
 | ID | Priority | Requirement | Status |
 |---|---|---|---|
-| FR-M10 | Must | The system shall permit only one device to act as the active score tracker (editor) per session; all other connected devices shall have view-only access to scores and the leaderboard. | ⚠️ Editor role tracked, but no real second device exists to test against |
-| FR-M19 | Must | The system shall provide a session identifier (e.g., a join code or QR code) that a view-only device can use to connect to the correct active session. | ⚠️ Identifier generated/displayed; connection not functional |
+| FR-M10 | Must | The system shall permit only one device to act as the active score tracker (editor) per session; all other connected devices shall have view-only access to scores and the leaderboard. | ✅ Only the phone holding the session's secret token can write; the cloud database refuses others |
+| FR-M19 | Must | The system shall provide a session identifier (e.g., a join code or QR code) that a view-only device can use to connect to the correct active session. | ✅ `Join.jsx` and `Watch.jsx` |
 | FR-M26 | Must | The system shall display the session identifier (FR-M19) to the score tracker on the home screen so it can be shared with participants who wish to join as view-only viewers. | ✅ |
 | UX-M20 | Must | The home screen shall display the session identifier (join code or QR code, FR-M26) so the score tracker can share it with participants joining as view-only viewers. | ✅ |
-| UX-M17 | Must | The system shall provide a screen where a view-only device can enter or scan the session identifier (FR-M19) to connect to the active session as a viewer. | ⚠️ `Join.jsx` — works only for the session on the same device until FR-M23 |
+| UX-M17 | Must | The system shall provide a screen where a view-only device can enter or scan the session identifier (FR-M19) to connect to the active session as a viewer. | ✅ |
 | FR-M38 | Must | The system shall provide a Display mode, distinct from the editor role and from standard view-only joining, optimized for large screens (projector or desktop) and passive group viewing: no interactive scoring controls, large legible type, and automatic updates as scores are committed (see FR-M11). | ✅ |
-| FR-M39 | Must | Display mode shall be accessible via the same session identifier used for view-only joining (FR-M19), selected as a mode at join time rather than requiring a separate identifier. | ⚠️ Mode selector built in `Join.jsx`; inherits FR-M19's same-device-only limitation |
+| FR-M39 | Must | Display mode shall be accessible via the same session identifier used for view-only joining (FR-M19), selected as a mode at join time rather than requiring a separate identifier. | ✅ `Join.jsx`, `Watch.jsx` |
 | FR-M42 | Must | Display mode shall support three views matching the leaderboard's own breakdown: the entire game, per-round totals, and per-category totals. | ✅ |
 | UX-M25 | Must | Display mode (FR-M38) shall show team names and scores at a size legible from across a room, in a dark, high-contrast theme distinct from the rest of the app, with no touch targets or interactive controls of any kind, auto-refreshing as new scores are saved (FR-M11). It shall support three views matching the leaderboard's breakdown: whole game, per round, and per category (FR-M42). Within the per-round and per-category views, each group's top-ranked team shall use the same gold-highlight treatment as the overall leader (FR-M44), at a smaller size than the whole-game view since those views list more rows. | ✅ |
 | UX-M40 | Must | Display mode shall wrap long team names instead of cutting them off. | ✅ |
+| UX-M41 | Must | The home screen shall tell the score tracker whether the latest scores have been uploaded or are saved on the phone only. | ✅ `Home.jsx` |
 | UX-M26 | Must | The join screen shall let the connecting device choose "Viewer" or "Display" after entering a session code, determining which layout it receives (FR-M39). | ✅ |
-| FR-M23 | Must | Given the multi-device requirement (NFR-M01), the session's authoritative data shall be stored in a free-tier cloud database accessible to all connected devices. Local device storage shall serve only as a temporary cache/buffer to preserve unsaved entries during connectivity loss, and shall sync to the cloud database once connectivity is restored — it shall not be the sole store of record. | ❌ Not implemented |
-| NFR-M01 | Must | The system shall be accessible via both mobile and web platforms concurrently, with score updates entered on one device reflected in near real-time on any other device or platform accessing the same active event. | ❌ Not implemented |
-| NFR-M02 | Must | The system shall reflect score entries and leaderboard updates in near-real-time, with sub-second UI response. | ✅ (within the single device) |
-| NFR-M04 | Must | The system shall prevent stored scores from being corrupted or silently overwritten by concurrent entries. | ⚠️ Moot rather than engineered — no concurrent writers exist yet |
-| NFR-S02 | Should | The system shall remain usable at venues with poor or intermittent connectivity by tolerating offline operation. | ✅ (trivially — no network calls exist yet) |
+| FR-M23 | Must | Given the multi-device requirement (NFR-M01), the session's authoritative data shall be stored in a free-tier cloud database accessible to all connected devices. Local device storage shall serve only as a temporary cache/buffer to preserve unsaved entries during connectivity loss, and shall sync to the cloud database once connectivity is restored — it shall not be the sole store of record. | ⚠️ Built and tested with simulated devices; the check on real phones is pending (`cloudSync.js`) |
+| NFR-M01 | Must | The system shall be accessible via both mobile and web platforms concurrently, with score updates entered on one device reflected in near real-time on any other device or platform accessing the same active event. | ⚠️ Built and tested with simulated devices; the check on real phones is pending |
+| NFR-M02 | Must | The system shall reflect score entries and leaderboard updates in near-real-time, with sub-second UI response. | ✅ Instant on the scoring phone; other devices poll every 2.5 s |
+| NFR-M04 | Must | The system shall prevent stored scores from being corrupted or silently overwritten by concurrent entries. | ✅ One writer per session; an older upload never replaces a newer one |
+| NFR-S02 | Should | The system shall remain usable at venues with poor or intermittent connectivity by tolerating offline operation. | ✅ Scores save on the phone first and upload when the connection returns |
 
 ---
 
@@ -196,17 +197,20 @@ precedence over **NFR-M01** (near real-time multi-device output).
 
 | Status | Count |
 |---|---|
-| ✅ Implemented | 104 |
-| ⚠️ Partially implemented | 5 |
-| ❌ Not implemented | 4 |
+| ✅ Implemented | 110 |
+| ⚠️ Partially implemented | 2 |
+| ❌ Not implemented | 2 |
 
-**Everything not fully implemented traces back to one of two causes:** no
-real cloud backend yet (FR-M23 — accounts for FR-M10, FR-M19, UX-M17,
-FR-M39, NFR-M01, and NFR-M04 being partial or blocked, since each needs a
-real second device), or not built yet by scope choice (FR-C01 export,
-FR-C03 question-by-question tally).
+**What remains:** a check on real phones for the cloud sync (FR-M23,
+NFR-M01), and two features left out by scope choice (FR-C01 export, FR-C03
+question-by-question tally).
 
-**Most recent pass: live-event readiness review (Dec 2026).** Fixed score
+**Most recent pass: cloud sync (Jan 2027).** The scoring phone uploads each
+saved change to a free-tier cloud database, and other devices join with the
+session code as Viewer or Display (FR-M10, FR-M19, FR-M23, FR-M39, UX-M17).
+Scoring still works with no internet. Home shows the upload state (UX-M41).
+
+**Earlier pass: live-event readiness review (Dec 2026).** Fixed score
 loss through the Back button (FR-M58), skipped questions on a double tap
 (UX-M38), false winners on a tie (FR-M53), hidden negative balances
 (FR-M54), and blank scoring screens for some category names (FR-M57). Added
